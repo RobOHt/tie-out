@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tidewhelk Software Inc. - Discounted cash flow summary</title>
+<style>
+@page { size: letter; margin: 0.7in 0.8in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { min-height: 9.45in; display: flex; flex-direction: column; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { margin-top: auto; padding-top: 8pt; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.l, th.l { text-align: left; }
+span[data-n] { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; } .page { background: #fff; width: 8.5in; margin: 14px auto; padding: 0.7in 0.8in; min-height: 11in; } }
+
+body { font: 9.8pt/1.45 'Century Gothic', Futura, Verdana, sans-serif; color: #14213d; }
+h1 { font-size: 16pt; margin: 0; } .d { color: #7a7f8c; margin: 2pt 0 12pt; font-size: 9pt; }
+h2 { font-size: 11pt; margin: 13pt 0 5pt; padding-left: 7pt; border-left: 4px solid #2a9d8f; }
+p { margin: 0 0 7pt; }
+table { font-size: 8.7pt; margin: 4pt 0 8pt; } caption { text-align: left; font-size: 8.2pt; color: #7a7f8c; padding-bottom: 3pt; }
+th { color: #2a9d8f; border-bottom: 1px solid #2a9d8f; padding: 3pt 4pt; } td { padding: 3pt 4pt; }
+tr.t td { border-top: 1px solid #14213d; font-weight: bold; }
+.big { display: flex; gap: 12pt; margin: 8pt 0; } .big div { flex: 1; background: #eef7f6; padding: 9pt; } .big b { font-size: 15pt; display: block; }
+.foot { font-size: 7.6pt; color: #7a7f8c; border-top: 1px solid #d5d8de; }
+</style>
+</head>
+<body>
+<section class="page ">
+<h1>Tidewhelk Software Inc.</h1><p class="d">Discounted cash flow summary – valuation date December 31, 2025 – Canadian dollars</p>
+<div class="big"><div><b><span data-n="wev__r1" data-k="restated" data-from="wev">$4.90 million</span></b>enterprise value, weighted across three scenarios</div><div><b><span data-n="ev__r1" data-k="restated" data-from="ev">$5.00 million</span></b>enterprise value, base case</div><div><b><span data-n="r" data-k="input" data-from="">19%</span></b>discount rate, base case</div></div>
+<p>Tidewhelk sells appointment and records software to veterinary clinics by annual subscription. It had revenue of <span data-n="rev25" data-k="input" data-from="">$3.48 million</span> and EBITDA of <span data-n="eb25" data-k="input" data-from="">$0.54 million</span> in 2025 and no debt. Management gave us a five-year forecast in three versions. We discounted each at a rate that suits it and weighted the results.</p>
+<h2>Main assumptions, base case</h2>
+<p><b>Growth.</b> Revenue rises from <span data-n="rev25__r1" data-k="restated" data-from="rev25">$3.48 million</span> in 2025 to <span data-n="rev30__r1" data-k="restated" data-from="rev30">$6.40 million</span> in 2030, which is <span data-n="cagr_" data-k="derived" data-from="rev25,rev30">13.0%</span> a year on a compound basis. Growth slows each year as the Atlantic market fills up.</p>
+<p><b>Margin.</b> EBITDA improves from <span data-n="m26" data-k="derived" data-from="eb26,rev26">17.0%</span> of revenue in 2026 to <span data-n="m30" data-k="derived" data-from="eb30,rev30">24.8%</span> in 2030. Most of the gain comes from spreading support staff over more clinics.</p>
+<p><b>Tax.</b> We used the combined Nova Scotia general rate of <span data-n="t" data-k="input" data-from="">29%</span>. The small business deduction was ignored because a typical buyer would not qualify for it.</p>
+<p><b>Timing.</b> Cash arrives through the year rather than at the end of it, so flows are discounted from the middle of each year.</p>
+<p><b>After 2030.</b> Cash flow grows at <span data-n="g" data-k="input" data-from="">3%</span> a year without end.</p>
+<h2>Why three discount rates</h2>
+<p>The stretch forecast assumes entry into the United States, which has not been tried. A buyer would want a higher return for taking that risk, so we used <span data-n="rh" data-k="input" data-from="">23%</span>. The cautious forecast assumes that Tidewhelk keeps its present clinics and adds few others; we used <span data-n="rl" data-k="input" data-from="">17%</span> because those cash flows are close to contracted. The base case sits between the two at <span data-n="r__r1" data-k="restated" data-from="r">19%</span>. The rates differ on purpose.</p>
+<div class="foot">Tidewhelk Software Inc. | DCF summary as at December 31, 2025 | Lanyard Reef Corporate Finance, Halifax | 1 of 3</div>
+</section>
+<section class="page ">
+<h1>Base case</h1><p class="d">Years ending December 31</p>
+<table class="">
+<caption>Canadian dollars, in thousands</caption>
+<tr class="h"><th class="l"></th><th class="r">2026</th><th class="r">2027</th><th class="r">2028</th><th class="r">2029</th><th class="r">2030</th></tr>
+<tr class="r"><td class="l">Revenue</td><td class="r"><span data-n="rev26" data-k="input" data-from="">4,070</span></td><td class="r"><span data-n="rev27" data-k="input" data-from="">4,690</span></td><td class="r"><span data-n="rev28" data-k="input" data-from="">5,300</span></td><td class="r"><span data-n="rev29" data-k="input" data-from="">5,880</span></td><td class="r"><span data-n="rev30" data-k="input" data-from="">6,400</span></td></tr>
+<tr class="r"><td class="l">EBITDA</td><td class="r"><span data-n="eb26" data-k="input" data-from="">690</span></td><td class="r"><span data-n="eb27" data-k="input" data-from="">920</span></td><td class="r"><span data-n="eb28" data-k="input" data-from="">1,170</span></td><td class="r"><span data-n="eb29" data-k="input" data-from="">1,400</span></td><td class="r"><span data-n="eb30" data-k="input" data-from="">1,590</span></td></tr>
+<tr class="r"><td class="l">Income tax (note 1)</td><td class="r"><span data-n="tax26" data-k="derived" data-from="t,eb26,cca26">−174</span></td><td class="r"><span data-n="tax27" data-k="derived" data-from="t,eb27,cca27">−239</span></td><td class="r"><span data-n="tax28" data-k="derived" data-from="t,eb28,cca28">−310</span></td><td class="r"><span data-n="tax29" data-k="derived" data-from="t,eb29,cca29">−376</span></td><td class="r"><span data-n="tax30" data-k="derived" data-from="t,eb30,cca30">−429</span></td></tr>
+<tr class="r"><td class="l">Capital spending and working capital</td><td class="r"><span data-n="inv26" data-k="input" data-from="">−150</span></td><td class="r"><span data-n="inv27" data-k="input" data-from="">−160</span></td><td class="r"><span data-n="inv28" data-k="input" data-from="">−165</span></td><td class="r"><span data-n="inv29" data-k="input" data-from="">−170</span></td><td class="r"><span data-n="inv30" data-k="input" data-from="">−175</span></td></tr>
+<tr class="t"><td class="l">Free cash flow</td><td class="r"><span data-n="cf26" data-k="derived" data-from="eb26,tax26,inv26">366</span></td><td class="r"><span data-n="cf27" data-k="derived" data-from="eb27,tax27,inv27">521</span></td><td class="r"><span data-n="cf28" data-k="derived" data-from="eb28,tax28,inv28">695</span></td><td class="r"><span data-n="cf29" data-k="derived" data-from="eb29,tax29,inv29">854</span></td><td class="r"><span data-n="cf30" data-k="derived" data-from="eb30,tax30,inv30">986</span></td></tr>
+<tr class="r"><td class="l">Years from valuation date</td><td class="r"><span data-n="y26" data-k="input" data-from="">0.5</span></td><td class="r"><span data-n="y27" data-k="input" data-from="">1.5</span></td><td class="r"><span data-n="y28" data-k="input" data-from="">2.5</span></td><td class="r"><span data-n="y29" data-k="input" data-from="">3.5</span></td><td class="r"><span data-n="y30" data-k="input" data-from="">4.5</span></td></tr>
+<tr class="r"><td class="l">Discount factor at <span data-n="r__r2" data-k="restated" data-from="r">19%</span></td><td class="r"><span data-n="df26" data-k="derived" data-from="r,y26">0.9167</span></td><td class="r"><span data-n="df27" data-k="derived" data-from="r,y27">0.7703</span></td><td class="r"><span data-n="df28" data-k="derived" data-from="r,y28">0.6473</span></td><td class="r"><span data-n="df29" data-k="derived" data-from="r,y29">0.5440</span></td><td class="r"><span data-n="df30" data-k="derived" data-from="r,y30">0.4571</span></td></tr>
+<tr class="t"><td class="l">Present value</td><td class="r"><span data-n="pv26" data-k="derived" data-from="cf26,df26">336</span></td><td class="r"><span data-n="pv27" data-k="derived" data-from="cf27,df27">401</span></td><td class="r"><span data-n="pv28" data-k="derived" data-from="cf28,df28">450</span></td><td class="r"><span data-n="pv29" data-k="derived" data-from="cf29,df29">465</span></td><td class="r"><span data-n="pv30" data-k="derived" data-from="cf30,df30">451</span></td></tr>
+</table>
+<p>Note 1. Tax is <span data-n="t__r1" data-k="restated" data-from="t">29%</span> of EBITDA less capital cost allowance. The allowance is <span data-n="cca26" data-k="input" data-from="">$90</span>, <span data-n="cca27" data-k="input" data-from="">$95</span>, <span data-n="cca28" data-k="input" data-from="">$100</span>, <span data-n="cca29" data-k="input" data-from="">$105</span> and <span data-n="cca30" data-k="input" data-from="">$110</span> thousand in the five years. Discount factors are rounded to four decimals before use.</p>
+<h2>Terminal value</h2>
+<p>Free cash flow in 2030, grown by one year at <span data-n="g__r1" data-k="restated" data-from="g">3%</span>, is <span data-n="nx" data-k="derived" data-from="cf30,g">$1,015</span> thousand. Divided by <span data-n="cap" data-k="derived" data-from="r,g">16%</span>, the discount rate less growth, it gives a terminal value of <span data-n="tv" data-k="derived" data-from="nx,cap">$6,346</span> thousand. We applied the same factor as for the 2030 cash flow, <span data-n="df30__r1" data-k="restated" data-from="df30">0.4571</span>, and not a five-year factor, because the later cash flows also arrive in the middle of their years.</p>
+<table class="">
+<caption>Enterprise value, base case (in thousands)</caption>
+<tr class="h"><th class="l"></th><th class="r">C$</th></tr>
+<tr class="r"><td class="l">Present value of 2026 to 2030 cash flows</td><td class="r"><span data-n="spv" data-k="derived" data-from="pv26,pv27,pv28,pv29,pv30">2,102</span></td></tr>
+<tr class="r"><td class="l">Present value of terminal value</td><td class="r"><span data-n="ptv" data-k="derived" data-from="tv,df30">2,901</span></td></tr>
+<tr class="t"><td class="l">Enterprise value</td><td class="r"><span data-n="ev" data-k="derived" data-from="spv,ptv">5,003</span></td></tr>
+</table>
+<p>The terminal value makes up <span data-n="tsh" data-k="derived" data-from="ptv,ev">58%</span> of the total. The enterprise value equals <span data-n="xr" data-k="derived" data-from="ev,rev25">1.4×</span> 2025 revenue and <span data-n="xe" data-k="derived" data-from="ev,eb25">9.3×</span> 2025 EBITDA. Columns may not add due to rounding.</p>
+<div class="foot">Tidewhelk Software Inc. | DCF summary as at December 31, 2025 | Lanyard Reef Corporate Finance, Halifax | 2 of 3</div>
+</section>
+<section class="page ">
+<h1>Scenarios and conclusion</h1><p class="d">Present values for the cautious and stretch cases are taken from the full model, which management holds</p>
+<table class="">
+<caption>In thousands of Canadian dollars</caption>
+<tr class="h"><th class="l"></th><th class="r">Cautious</th><th class="r">Base</th><th class="r">Stretch</th></tr>
+<tr class="r"><td class="l">Discount rate</td><td class="r"><span data-n="rl__r1" data-k="restated" data-from="rl">17%</span></td><td class="r"><span data-n="r__r3" data-k="restated" data-from="r">19%</span></td><td class="r"><span data-n="rh__r1" data-k="restated" data-from="rh">23%</span></td></tr>
+<tr class="r"><td class="l">Present value of 2026 to 2030 cash flows</td><td class="r"><span data-n="pl" data-k="input" data-from="">1,684</span></td><td class="r"><span data-n="spv__r1" data-k="restated" data-from="spv">2,102</span></td><td class="r"><span data-n="ph" data-k="input" data-from="">2,618</span></td></tr>
+<tr class="r"><td class="l">Present value of terminal value</td><td class="r"><span data-n="tl" data-k="input" data-from="">1,973</span></td><td class="r"><span data-n="ptv__r1" data-k="restated" data-from="ptv">2,901</span></td><td class="r"><span data-n="th" data-k="input" data-from="">3,305</span></td></tr>
+<tr class="t"><td class="l">Enterprise value</td><td class="r"><span data-n="evl" data-k="derived" data-from="pl,tl">3,657</span></td><td class="r"><span data-n="ev__r2" data-k="restated" data-from="ev">5,003</span></td><td class="r"><span data-n="evh" data-k="derived" data-from="ph,th">5,923</span></td></tr>
+<tr class="r"><td class="l">Weight</td><td class="r"><span data-n="wl" data-k="input" data-from="">25%</span></td><td class="r"><span data-n="wb" data-k="input" data-from="">50%</span></td><td class="r"><span data-n="wh" data-k="input" data-from="">25%</span></td></tr>
+</table>
+<p>The stretch case has the highest value even though it is discounted at the highest rate, because its cash flows are much larger.</p>
+<h2>Conclusion</h2>
+<p>The weighted enterprise value is <span data-n="wev" data-k="derived" data-from="wl,evl,wb,ev,wh,evh">$4,896</span> thousand. Tidewhelk held cash of <span data-n="cash" data-k="input" data-from="">$410</span> thousand and had no debt at the valuation date, which gives an equity value of <span data-n="eqv" data-k="derived" data-from="wev,cash">$5,306</span> thousand. We treated all of the cash as surplus. Subscriptions are billed yearly in advance, and one could argue that some of the cash belongs to customers who have not yet been served; a buyer may well raise this.</p>
+<h2>What would change the answer</h2>
+<p>The value is most sensitive to clinic churn after 2028 and to the discount rate. We have not included a sensitivity table here. It is in the model, along with the monthly subscription data that supports the revenue forecast.</p>
+<p>We did not audit the forecast. Actual results will differ from it, and the differences may be material.</p>
+<div class="foot">Tidewhelk Software Inc. | DCF summary as at December 31, 2025 | Lanyard Reef Corporate Finance, Halifax | 3 of 3</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blackwharf Press Ltd. - Shares or assets</title>
+<style>
+@page { size: letter; margin: 0.7in 0.8in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { min-height: 9.45in; display: flex; flex-direction: column; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { margin-top: auto; padding-top: 8pt; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.l, th.l { text-align: left; }
+span[data-n] { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; } .page { background: #fff; width: 8.5in; margin: 14px auto; padding: 0.7in 0.8in; min-height: 11in; } }
+
+body { font: 10.8pt/1.55 'Century Schoolbook', 'New Century Schoolbook', Georgia, serif; color: #1c1c1c; }
+h1 { font-size: 18pt; margin: 0 0 2pt; } .d { font-style: italic; margin: 0 0 14pt; } h2 { font-size: 12pt; margin: 14pt 0 5pt; }
+p { margin: 0 0 8pt; } table { font-size: 9.7pt; margin: 6pt 0 10pt; border-top: 2px solid #1c1c1c; border-bottom: 2px solid #1c1c1c; }
+th { padding: 4pt 5pt; border-bottom: 1px solid #1c1c1c; } td { padding: 3pt 5pt; } tr.t td { font-weight: bold; border-top: 1px solid #888; }
+.foot { font-size: 8.6pt; border-top: 1px solid #888; padding-top: 4pt; } .note { font-size: 9pt; line-height: 1.4; }
+</style>
+</head>
+<body>
+<section class="page ">
+<h1>Blackwharf Press: sell the shares or the assets?</h1>
+<p class="d">Notes for our meeting of February 11, 2026, prepared for the owner</p>
+<p>You own all the shares of Blackwharf Press Ltd., a commercial printer in Burnaby, British Columbia. The buyer has given you a choice: <span data-n="as_" data-k="input" data-from="">$3,900,000</span> for the assets of the business, or <span data-n="shp" data-k="input" data-from="">$3,700,000</span> for the shares. The offer for the assets is higher by <span data-n="dpr" data-k="derived" data-from="as_,shp">$200,000</span>. This note shows why, even so, the shares are likely to leave you better off.</p>
+<p>We used the highest personal tax brackets, since the sale will put you there. We assumed that the shares qualify for the lifetime capital gains exemption and that you have not used any of it. We left out the alternative minimum tax and our own fees. The company will have paid its bills and its bank loan before the sale, and its remaining cash is just enough to do that, so nothing else has to be counted.</p>
+<h2>If you sell the shares</h2>
+<p>Your cost for the shares was one hundred dollars, which we ignore. The gain is therefore the full <span data-n="shp__r1" data-k="restated" data-from="shp">$3,700,000</span>. We used an exemption of <span data-n="ex" data-k="input" data-from="">$1,250,000</span> and ignored the indexing that applies from 2026. That leaves <span data-n="gn" data-k="derived" data-from="shp,ex">$2,450,000</span> to be taxed. In your bracket, capital gains are taxed at <span data-n="cgr" data-k="input" data-from="">26.75%</span>, and the tax is <span data-n="stx" data-k="derived" data-from="gn,cgr">$655,375</span>. You keep <span data-n="snet" data-k="derived" data-from="shp,stx">$3,044,625</span>.</p>
+<h2>If the company sells its assets</h2>
+<p>This takes two steps. The company sells and pays tax. Then it pays out what is left to you, and you pay tax. The first step begins with dividing the price among the assets.</p>
+<table class="">
+<tr class="h"><th class="l">Asset</th><th class="r">Price ($)</th><th class="r">Tax cost ($)</th><th class="r">How the difference is taxed</th></tr>
+<tr class="r"><td class="l">Receivables</td><td class="r"><span data-n="ar" data-k="input" data-from="">410,000</span></td><td class="r">same as price</td><td class="r">nothing to tax</td></tr>
+<tr class="r"><td class="l">Paper and ink</td><td class="r"><span data-n="iv" data-k="input" data-from="">95,000</span></td><td class="r">same as price</td><td class="r">nothing to tax</td></tr>
+<tr class="r"><td class="l">Presses and bindery equipment</td><td class="r"><span data-n="eq" data-k="input" data-from="">640,000</span></td><td class="r"><span data-n="ucc" data-k="input" data-from="">255,000</span></td><td class="r">business income</td></tr>
+<tr class="r"><td class="l">Goodwill and customer list</td><td class="r"><span data-n="gwl" data-k="derived" data-from="as_,ar,iv,eq">2,755,000</span></td><td class="r">nil</td><td class="r">capital gain</td></tr>
+<tr class="t"><td class="l">Total</td><td class="r"><span data-n="as___r1" data-k="restated" data-from="as_">3,900,000</span></td><td class="r"></td><td class="r"></td></tr>
+</table>
+<p>The equipment cost <span data-n="oc" data-k="input" data-from="">$1,480,000</span> in all when it was bought. Depreciation claimed for tax has brought its tax cost down to <span data-n="ucc__r1" data-k="restated" data-from="ucc">$255,000</span>. The buyer is paying more than that but less than the original cost, so the difference of <span data-n="rec" data-k="derived" data-from="eq,ucc">$385,000</span> is recaptured depreciation and is taxed as ordinary business income.</p>
+<div class="foot">Copperline Tax &amp; Transaction Services, Victoria — page 1 of 3</div>
+</section>
+<section class="page ">
+<h2>Step one: the company&rsquo;s tax</h2>
+<p>We assumed that the recaptured depreciation of <span data-n="rec__r1" data-k="restated" data-from="rec">$385,000</span>, together with the company&rsquo;s other income for the year, falls within the small business limit. It is then taxed at <span data-n="r1" data-k="input" data-from="">11%</span>, or <span data-n="t1" data-k="derived" data-from="rec,r1">$42,350</span>.</p>
+<p>The goodwill was built up over the years and cost the company nothing. Only <span data-n="hf" data-k="input" data-from="">50%</span> of the gain, <span data-n="tg" data-k="derived" data-from="gwl,hf">$1,377,500</span>, is taxable. It counts as investment income and is taxed at <span data-n="r2" data-k="input" data-from="">50.67%</span>, or <span data-n="t2" data-k="derived" data-from="tg,r2">$697,979</span>. Part of this tax, equal to <span data-n="rfr" data-k="input" data-from="">30.67%</span> of the taxable gain, is refunded when the company pays taxable dividends. That refund is <span data-n="rf" data-k="derived" data-from="tg,rfr">$422,479</span>.</p>
+<table class="">
+<tr class="h"><th class="l">The company</th><th class="r">$</th></tr>
+<tr class="r"><td class="l">Price of the assets</td><td class="r"><span data-n="as___r2" data-k="restated" data-from="as_">$3,900,000</span></td></tr>
+<tr class="r"><td class="l">Tax on recaptured depreciation</td><td class="r"><span data-n="t1__r1" data-k="restated" data-from="t1">($42,350)</span></td></tr>
+<tr class="r"><td class="l">Tax on the capital gain</td><td class="r"><span data-n="t2__r1" data-k="restated" data-from="t2">($697,979)</span></td></tr>
+<tr class="t"><td class="l">Left after tax</td><td class="r"><span data-n="left" data-k="derived" data-from="as_,t1,t2">$3,159,671</span></td></tr>
+<tr class="r"><td class="l">Refund on paying dividends</td><td class="r"><span data-n="rf__r1" data-k="restated" data-from="rf">$422,479</span></td></tr>
+<tr class="t"><td class="l">Available to pay to you</td><td class="r"><span data-n="dist" data-k="derived" data-from="left,rf">$3,582,150</span></td></tr>
+</table>
+<h2>Step two: your tax</h2>
+<p>The untaxed half of the capital gain, <span data-n="cda" data-k="derived" data-from="gwl,hf">$1,377,500</span>, can be paid to you free of tax through the capital dividend account. It happens to equal the taxable half because the inclusion rate is one-half; they are different things. The rest, <span data-n="div" data-k="derived" data-from="dist,cda">$2,204,650</span>, is an ordinary taxable dividend. At <span data-n="dvr" data-k="input" data-from="">48.89%</span> the tax is <span data-n="dtx" data-k="derived" data-from="div,dvr">$1,077,853</span>.</p>
+<h2>Side by side</h2>
+<table class="">
+<tr class="h"><th class="l"></th><th class="r">Shares</th><th class="r">Assets</th></tr>
+<tr class="r"><td class="l">Price</td><td class="r"><span data-n="shp__r2" data-k="restated" data-from="shp">$3,700,000</span></td><td class="r"><span data-n="as___r3" data-k="restated" data-from="as_">$3,900,000</span></td></tr>
+<tr class="r"><td class="l">Tax paid by the company, less refund</td><td class="r">–</td><td class="r"><span data-n="ctx" data-k="derived" data-from="t1,t2,rf">($317,850)</span></td></tr>
+<tr class="r"><td class="l">Tax paid by you</td><td class="r"><span data-n="stx__r1" data-k="restated" data-from="stx">($655,375)</span></td><td class="r"><span data-n="dtx__r1" data-k="restated" data-from="dtx">($1,077,853)</span></td></tr>
+<tr class="t"><td class="l">In your hands</td><td class="r"><span data-n="snet__r1" data-k="restated" data-from="snet">$3,044,625</span></td><td class="r"><span data-n="anet" data-k="derived" data-from="dist,dtx">$2,504,297</span></td></tr>
+<tr class="r"><td class="l">Share of the price you keep</td><td class="r"><span data-n="sk" data-k="derived" data-from="snet,shp">82.3%</span></td><td class="r"><span data-n="ap" data-k="derived" data-from="anet,as_">64.2%</span></td></tr>
+</table>
+<p>Selling the shares leaves you <span data-n="gap" data-k="derived" data-from="snet,anet">$540,328</span> ahead, in spite of the lower price.</p>
+<div class="foot">Copperline Tax &amp; Transaction Services, Victoria — page 2 of 3</div>
+</section>
+<section class="page ">
+<h2>Why the buyer pays more for assets</h2>
+<p>A buyer of assets can write off what it pays for the presses and the goodwill. A buyer of shares takes over the old tax cost. It also takes over the company&rsquo;s past, including any claims from customers and the lease on the building. The <span data-n="dpr__r1" data-k="restated" data-from="dpr">$200,000</span> between the two offers is the buyer&rsquo;s own estimate of what this is worth to it. We have not checked it.</p>
+<h2>What could change the picture</h2>
+<p><b>The exemption.</b> It is worth <span data-n="exv" data-k="derived" data-from="ex,cgr">$334,375</span> to you, being <span data-n="ex__r1" data-k="restated" data-from="ex">$1,250,000</span> at <span data-n="cgr__r1" data-k="restated" data-from="cgr">26.75%</span>. If the shares turned out not to qualify, the share sale would still come out ahead, but by far less. To qualify, nearly all of the company&rsquo;s assets must be in use in the business at the time of sale. The rental condominium that the company owned until last summer needs a closer look, because there is also a test covering the two years before the sale.</p>
+<p><b>Leaving money in the company.</b> We assumed that everything is paid out at once. If you left part of it in the company and drew it over several years in lower brackets, the asset sale would look better. On its own that is unlikely to close the gap.</p>
+<p><b>Family.</b> If your spouse or children held shares, each might have an exemption. It is too late to arrange that for this sale without tax risk, and we do not suggest it.</p>
+<h2>What we suggest</h2>
+<p>Take the share offer as the basis for negotiation. Be ready to give the buyer firm promises about the company&rsquo;s past, with an amount held back for a year if necessary, since that is what worries most buyers of shares. If the buyer insists on assets, ask for a price that makes up the difference, and let us work out how much that is; it is more than <span data-n="gap__r1" data-k="restated" data-from="gap">$540,328</span>, because the extra would be taxed as well.</p>
+<p class="note">The rates quoted are those we understand to apply to 2026 for a resident of British Columbia and for a Canadian-controlled private corporation. Amounts are in Canadian dollars. They are calculated without rounding and shown to the nearest dollar. This note is for discussion; please do not act on it until we have confirmed the figures in writing.</p>
+<div class="foot">Copperline Tax &amp; Transaction Services, Victoria — page 3 of 3</div>
+</section>
+</body>
+</html>

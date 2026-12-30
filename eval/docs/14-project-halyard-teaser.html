@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Halyard</title>
+<style>
+@page { size: letter; margin: 0.7in 0.8in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { min-height: 9.45in; display: flex; flex-direction: column; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { margin-top: auto; padding-top: 8pt; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.l, th.l { text-align: left; }
+span[data-n] { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; } .page { background: #fff; width: 8.5in; margin: 14px auto; padding: 0.7in 0.8in; min-height: 11in; } }
+
+body { font: 11pt/1.5 Baskerville, 'Libre Baskerville', Garamond, 'Times New Roman', serif; color: #111; }
+h1 { font-size: 30pt; font-weight: normal; margin: 6pt 0 0; } .sub { font-style: italic; font-size: 12.5pt; margin: 0 0 14pt; }
+p { margin: 0 0 9pt; }
+table { font-size: 10pt; margin: 6pt 0 10pt; } td, th { padding: 3pt 6pt; font-weight: normal; } th { border-bottom: 0.5px solid #111; font-style: italic; }
+tr.t td { border-top: 0.5px solid #111; }
+.pair { display: flex; gap: 34pt; } .pair > div { flex: 1; }
+.foot { font-size: 8.4pt; border-top: 0.5px solid #111; }
+</style>
+</head>
+<body>
+<section class="page ">
+<h1>Project Halyard</h1>
+<p class="sub">A working boatyard and marina on the south shore of Nova Scotia</p>
+<p>The yard has hauled, repaired and stored boats on the same sheltered cove since 1961. The present owners bought it in 2004 and rebuilt the docks in 2018. They wish to retire and offer the business together with its land, <span data-n="acre" data-k="input" data-from="">6.2</span> acres with deep-water frontage.</p>
+<p>In the year ended October 31, 2025, revenue was <span data-n="rv" data-k="derived" data-from="moor,fixr,stor,fuel">$3,420,000</span>, an increase of <span data-n="gro" data-k="derived" data-from="rv,rv24">7.3%</span> on the <span data-n="rv24" data-k="input" data-from="">$3,186,000</span> of the year before. EBITDA was <span data-n="eb" data-k="input" data-from="">$998,000</span>, or <span data-n="mar" data-k="derived" data-from="eb,rv">29.2%</span> of revenue. The owners are paid market salaries, so no adjustment has been made to that figure.</p>
+<div class="pair"><div>
+<table class="">
+<tr class="h"><th class="l">Revenue, year to October 31, 2025</th><th class="r">$</th><th class="r">Share</th></tr>
+<tr class="r"><td class="l">Repair and refit</td><td class="r"><span data-n="fixr" data-k="input" data-from="">1,327,000</span></td><td class="r"><span data-n="m2" data-k="derived" data-from="fixr,rv">39%</span></td></tr>
+<tr class="r"><td class="l">Summer moorage</td><td class="r"><span data-n="moor" data-k="input" data-from="">1,104,000</span></td><td class="r"><span data-n="m1" data-k="derived" data-from="moor,rv">32%</span></td></tr>
+<tr class="r"><td class="l">Winter storage</td><td class="r"><span data-n="stor" data-k="input" data-from="">612,000</span></td><td class="r"><span data-n="m3" data-k="derived" data-from="stor,rv">18%</span></td></tr>
+<tr class="r"><td class="l">Fuel and chandlery</td><td class="r"><span data-n="fuel" data-k="input" data-from="">377,000</span></td><td class="r"><span data-n="m4" data-k="derived" data-from="fuel,rv">11%</span></td></tr>
+<tr class="t"><td class="l">Total</td><td class="r"><span data-n="rv__r1" data-k="restated" data-from="rv">3,420,000</span></td><td class="r"><span data-n="mt" data-k="derived" data-from="m1,m2,m3,m4">100%</span></td></tr>
+</table>
+</div><div>
+<p style="margin-top:6pt">Of <span data-n="sl" data-k="input" data-from="">214</span> slips, <span data-n="oc" data-k="input" data-from="">93%</span> were rented last season, or <span data-n="occ" data-k="derived" data-from="sl,oc">199</span> slips. Moorage came to <span data-n="per" data-k="derived" data-from="moor,occ">$5,548</span> for each rented slip. A list of <span data-n="wait_" data-k="input" data-from="">60</span> names is waiting for the larger berths. Fuel is sold at cost plus a few cents and is best seen as a service to the other three lines.</p>
+</div></div>
+<p>The staff of nineteen includes six licensed technicians and a shipwright. The travel lift, bought in 2022, handles vessels up to fifty tonnes; the nearest comparable lift is two hours away by road.</p>
+<p>The owners expect offers between <span data-n="plo" data-k="input" data-from="">$5.4 million</span> and <span data-n="phi" data-k="input" data-from="">$6.2 million</span> for the shares, free of debt. That is <span data-n="xlo" data-k="derived" data-from="plo,eb">5.4x</span> to <span data-n="xhi" data-k="derived" data-from="phi,eb">6.2x</span> EBITDA. The land was appraised separately at <span data-n="land" data-k="input" data-from="">$2,750,000</span> in June 2025. It is included in the range and should not be added to it.</p>
+<p>A buyer with a sales organization could add boat brokerage, which the owners have never offered. There is also room, and a permit in hand, for a second storage building.</p>
+<p>Letters of interest are invited by April 17, 2026. Please do not approach the yard or its staff. The name of the business will be given to parties who sign an undertaking of confidence.</p>
+<p>Gannet Ledge Capital, Halifax</p>
+<div class="foot">Canadian dollars. Drawn from accountant-prepared statements that were not audited. Shares are rounded to whole percentages. The information here may change without notice, and nothing in it binds the owners.</div>
+</section>
+</body>
+</html>

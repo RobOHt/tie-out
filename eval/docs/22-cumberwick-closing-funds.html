@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cumberwick Moving and Storage, Inc. - Funding and closing-day payments</title>
+<style>
+@page { size: letter; margin: 0.7in 0.8in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { min-height: 9.45in; display: flex; flex-direction: column; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { margin-top: auto; padding-top: 8pt; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.l, th.l { text-align: left; }
+span[data-n] { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; } .page { background: #fff; width: 8.5in; margin: 14px auto; padding: 0.7in 0.8in; min-height: 11in; } }
+
+body { font: 10pt/1.45 'Franklin Gothic Book', 'Arial Narrow', Arial, sans-serif; color: #222; }
+h1 { font-size: 18pt; margin: 0; text-transform: uppercase; } .d { margin: 0 0 12pt; color: #b35c00; font-size: 10.5pt; }
+h2 { font-size: 11.5pt; margin: 14pt 0 4pt; background: #222; color: #fff; padding: 3pt 8pt; }
+p { margin: 0 0 7pt; } table { font-size: 9.6pt; margin: 0 0 8pt; }
+th { padding: 4pt 8pt; border-bottom: 1px solid #222; } td { padding: 3.2pt 8pt; border-bottom: 1px solid #ddd; }
+tr.t td { font-weight: bold; background: #f5e9da; } tr.s td { color: #b35c00; font-weight: bold; padding-top: 7pt; }
+.foot { font-size: 8pt; color: #777; }
+</style>
+</head>
+<body>
+<section class="page ">
+<h1>Cumberwick Moving and Storage, Inc.</h1>
+<p class="d">Where the money comes from and where it goes &ndash; closing March 20, 2026</p>
+<p>Two assets change hands on the same day: the moving and storage business in Knoxville, Tennessee, and the warehouse it occupies, which the seller owns personally. Each has its own price and its own loan. This paper puts both in one place so that the title company, the bank and the parties are working from the same numbers.</p>
+<h2>Money needed</h2>
+<table class="">
+<tr class="r"><td class="l">Price of the business</td><td class="r"><span data-n="biz" data-k="input" data-from="">$4,650,000</span></td></tr>
+<tr class="r"><td class="l">Price of the warehouse</td><td class="r"><span data-n="wh" data-k="input" data-from="">$1,900,000</span></td></tr>
+<tr class="r"><td class="l">Operating cash for the buyer&rsquo;s first months</td><td class="r"><span data-n="wk" data-k="input" data-from="">$200,000</span></td></tr>
+<tr class="r"><td class="l">Loan fees</td><td class="r"><span data-n="lf" data-k="input" data-from="">$96,400</span></td></tr>
+<tr class="r"><td class="l">Legal, title and appraisal</td><td class="r"><span data-n="cc" data-k="input" data-from="">$58,600</span></td></tr>
+<tr class="t"><td class="l">Total</td><td class="r"><span data-n="us" data-k="derived" data-from="biz,wh,wk,lf,cc">$6,905,000</span></td></tr>
+</table>
+<h2>Money provided</h2>
+<table class="">
+<tr class="s"><td colspan="2">Borrowed</td></tr>
+<tr class="r"><td class="l">Bank loan A, for the business: <span data-n="pa" data-k="input" data-from="">75%</span> of its price</td><td class="r"><span data-n="la" data-k="derived" data-from="biz,pa">$3,487,500</span></td></tr>
+<tr class="r"><td class="l">Bank loan B, for the warehouse: <span data-n="pb" data-k="input" data-from="">80%</span> of its price</td><td class="r"><span data-n="lb" data-k="derived" data-from="wh,pb">$1,520,000</span></td></tr>
+<tr class="r"><td class="l">Note to the seller: <span data-n="pn" data-k="input" data-from="">10%</span> of the price of the business</td><td class="r"><span data-n="sn" data-k="derived" data-from="biz,pn">$465,000</span></td></tr>
+<tr class="s"><td colspan="2">Put in by the owners</td></tr>
+<tr class="r"><td class="l">Two outside investors, together</td><td class="r"><span data-n="inv" data-k="input" data-from="">$1,000,000</span></td></tr>
+<tr class="r"><td class="l">The buyer</td><td class="r"><span data-n="buy" data-k="derived" data-from="us,la,lb,sn,inv">$432,500</span></td></tr>
+<tr class="t"><td class="l">Total</td><td class="r"><span data-n="so" data-k="derived" data-from="la,lb,sn,inv,buy">$6,905,000</span></td></tr>
+</table>
+<p>The buyer&rsquo;s own cash is whatever is still missing after everything else, which is why it is not a round number. Owners&rsquo; cash is <span data-n="eqt" data-k="derived" data-from="inv,buy">$1,432,500</span>, or <span data-n="eqp" data-k="derived" data-from="eqt,us">20.7%</span> of the total. The bank asks for at least <span data-n="min" data-k="input" data-from="">10%</span>.</p>
+<p>The business and the warehouse are held in one new company. It will belong <span data-n="o1" data-k="derived" data-from="buy,eqt">30.2%</span> to the buyer and <span data-n="o2" data-k="derived" data-from="inv,eqt">69.8%</span> to the investors, in line with the cash each puts in.</p>
+<div class="foot">Prepared by Sweetgum Hollow Business Brokers, Chattanooga, for both sides of the closing. Version of March 6, 2026. Page 1 of 2.</div>
+</section>
+<section class="page ">
+<h2>What the seller receives on the day</h2>
+<table class="">
+<tr class="r"><td class="l">Price of the business and the warehouse</td><td class="r"><span data-n="gross" data-k="derived" data-from="biz,wh">$6,550,000</span></td></tr>
+<tr class="r"><td class="l">Note taken instead of cash</td><td class="r"><span data-n="sn__r1" data-k="restated" data-from="sn">($465,000)</span></td></tr>
+<tr class="r"><td class="l">Seller&rsquo;s own bank, loan paid off</td><td class="r"><span data-n="pay" data-k="input" data-from="">($684,200)</span></td></tr>
+<tr class="r"><td class="l">Held by the escrow agent for one year: <span data-n="ep" data-k="input" data-from="">5%</span> of the business price</td><td class="r"><span data-n="es" data-k="derived" data-from="biz,ep">($232,500)</span></td></tr>
+<tr class="r"><td class="l">Our commission: <span data-n="bp" data-k="input" data-from="">4%</span> of the business price</td><td class="r"><span data-n="bf" data-k="derived" data-from="biz,bp">($186,000)</span></td></tr>
+<tr class="t"><td class="l">Wired to the seller</td><td class="r"><span data-n="net" data-k="derived" data-from="gross,sn,pay,es,bf">$4,982,300</span></td></tr>
+</table>
+<p>No commission is charged on the warehouse. If the escrow is released in full and the note is paid, the seller will have received <span data-n="lat" data-k="derived" data-from="net,es,sn">$5,679,800</span> before income tax, plus interest on the note at <span data-n="rr" data-k="input" data-from="">6.0%</span>, which is <span data-n="ri" data-k="derived" data-from="sn,rr">$27,900</span> a year until the principal is repaid.</p>
+<h2>What the buyer pays afterwards</h2>
+<table class="">
+<tr class="h"><th class="l"></th><th class="r">Loan A</th><th class="r">Loan B</th></tr>
+<tr class="r"><td class="l">Amount</td><td class="r"><span data-n="la__r1" data-k="restated" data-from="la">$3,487,500</span></td><td class="r"><span data-n="lb__r1" data-k="restated" data-from="lb">$1,520,000</span></td></tr>
+<tr class="r"><td class="l">Yearly rate</td><td class="r"><span data-n="ra" data-k="input" data-from="">10.25%</span></td><td class="r"><span data-n="rb" data-k="input" data-from="">7.10%</span></td></tr>
+<tr class="r"><td class="l">Number of monthly payments</td><td class="r"><span data-n="na" data-k="input" data-from="">120</span></td><td class="r"><span data-n="nb" data-k="input" data-from="">300</span></td></tr>
+<tr class="t"><td class="l">Monthly payment</td><td class="r"><span data-n="ma" data-k="derived" data-from="la,ra,na">$46,572</span></td><td class="r"><span data-n="mb" data-k="derived" data-from="lb,rb,nb">$10,840</span></td></tr>
+</table>
+<p>The two payments add up to <span data-n="mt" data-k="derived" data-from="ma,mb">$57,412</span> a month and <span data-n="yt" data-k="derived" data-from="mt">$688,943</span> a year, calculated to the cent and shown to the dollar. No payment of any kind is made on the seller&rsquo;s note in the first year; interest for that year is added to the final payment.</p>
+<p>In 2025 the business earned <span data-n="eb" data-k="input" data-from="">$1,240,000</span> before interest, taxes, depreciation, amortization and the seller&rsquo;s pay. The buyer plans to draw a salary of <span data-n="sal" data-k="input" data-from="">$130,000</span>. The remaining <span data-n="av" data-k="derived" data-from="eb,sal">$1,110,000</span> is <span data-n="cv" data-k="derived" data-from="av,yt">1.61x</span> the yearly loan payments. No warehouse rent is deducted from these earnings, because the seller never charged the business any.</p>
+<p>The business price is <span data-n="mu" data-k="derived" data-from="biz,eb">3.75</span> times the 2025 figure. Buyers who quote a multiple after a manager&rsquo;s salary will get a higher number from the same facts.</p>
+<h2>Before the wires go out</h2>
+<p>The seller&rsquo;s bank must confirm its payoff amount within two days of closing, since interest is added daily. The escrow agreement needs the investors&rsquo; signatures as well as the buyer&rsquo;s. Customer goods in storage are not the company&rsquo;s property, and the inventory of stored lots should be signed by both sides on the morning of the 20th.</p>
+<div class="foot">Prepared by Sweetgum Hollow Business Brokers, Chattanooga, for both sides of the closing. Version of March 6, 2026. Page 2 of 2.</div>
+</section>
+</body>
+</html>

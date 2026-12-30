@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marrowby Car Wash Group - Sources and Uses</title>
+<style>
+@page { size: letter; margin: 0.7in 0.8in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { min-height: 9.45in; display: flex; flex-direction: column; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { margin-top: auto; padding-top: 8pt; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.l, th.l { text-align: left; }
+span[data-n] { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; } .page { background: #fff; width: 8.5in; margin: 14px auto; padding: 0.7in 0.8in; min-height: 11in; } }
+
+body { font: 9.8pt/1.4 'Gill Sans', 'Gill Sans MT', Optima, Arial, sans-serif; color: #202020; }
+h1 { font-size: 18pt; margin: 0; } .sub { color: #a4431c; margin: 0 0 10pt; border-bottom: 1px solid #a4431c; padding-bottom: 6pt; }
+h2 { font-size: 11pt; margin: 12pt 0 4pt; color: #a4431c; }
+.two { display: flex; gap: 20pt; } .two > div { flex: 1; }
+table { font-size: 9.2pt; margin: 2pt 0 6pt; } caption { text-align: left; font-size: 8.4pt; color: #666; padding-bottom: 2pt; }
+th { border-bottom: 1.5px solid #202020; padding: 3pt 3pt; } td { padding: 2.6pt 3pt; }
+tr.t td { border-top: 1px solid #202020; border-bottom: 3px double #202020; font-weight: bold; }
+p { margin: 0 0 6pt; } .foot { font-size: 8pt; color: #777; }
+</style>
+</head>
+<body>
+<section class="page ">
+<h1>Marrowby Car Wash Group</h1><p class="sub">Sources and uses at closing</p>
+<p>Halfmoon Tunnel Partners proposes to buy four express tunnel sites near Macon and Warner Robins, Georgia. The seller will reinvest part of the proceeds. This note shows how the purchase is funded, who owns what afterwards, and whether the cash flow carries the debt.</p>
+<div class="two"><div>
+<table class="">
+<caption>Uses ($ in thousands)</caption>
+<tr class="h"><th class="l"></th><th class="r">$</th><th class="r">%</th></tr>
+<tr class="r"><td class="l">Purchase price</td><td class="r"><span data-n="price" data-k="derived" data-from="ebt,mult">14,208</span></td><td class="r"><span data-n="u1" data-k="derived" data-from="price,uses">88.5%</span></td></tr>
+<tr class="r"><td class="l">Fifth-site land deposit and equipment</td><td class="r"><span data-n="tun" data-k="input" data-from="">900</span></td><td class="r"><span data-n="u5" data-k="derived" data-from="tun,uses">5.6%</span></td></tr>
+<tr class="r"><td class="l">Legal, diligence and title costs</td><td class="r"><span data-n="cost" data-k="input" data-from="">486</span></td><td class="r"><span data-n="u2" data-k="derived" data-from="cost,uses">3.0%</span></td></tr>
+<tr class="r"><td class="l">Cash left in the business</td><td class="r"><span data-n="work" data-k="input" data-from="">350</span></td><td class="r"><span data-n="u4" data-k="derived" data-from="work,uses">2.2%</span></td></tr>
+<tr class="r"><td class="l">Lender fee</td><td class="r"><span data-n="fee" data-k="derived" data-from="sen,feep">117</span></td><td class="r"><span data-n="u3" data-k="derived" data-from="fee,uses">0.7%</span></td></tr>
+<tr class="t"><td class="l">Total uses</td><td class="r"><span data-n="uses" data-k="derived" data-from="price,cost,fee,work,tun">16,061</span></td><td class="r"><span data-n="ut" data-k="derived" data-from="u1,u2,u3,u4,u5">100.0%</span></td></tr>
+</table>
+</div><div>
+<table class="">
+<caption>Sources ($ in thousands)</caption>
+<tr class="h"><th class="l"></th><th class="r">$</th><th class="r">%</th></tr>
+<tr class="r"><td class="l">Senior term loan</td><td class="r"><span data-n="sen" data-k="derived" data-from="ebt,senx">7,770</span></td><td class="r"><span data-n="s1" data-k="derived" data-from="sen,srcs">48.4%</span></td></tr>
+<tr class="r"><td class="l">Seller note</td><td class="r"><span data-n="sn" data-k="derived" data-from="price,snp">1,421</span></td><td class="r"><span data-n="s2" data-k="derived" data-from="sn,srcs">8.8%</span></td></tr>
+<tr class="r"><td class="l">Seller reinvestment</td><td class="r"><span data-n="roll" data-k="input" data-from="">1,500</span></td><td class="r"><span data-n="s3" data-k="derived" data-from="roll,srcs">9.3%</span></td></tr>
+<tr class="r"><td class="l">Halfmoon equity</td><td class="r"><span data-n="spon" data-k="derived" data-from="uses,sen,sn,roll">5,370</span></td><td class="r"><span data-n="s4" data-k="derived" data-from="spon,srcs">33.4%</span></td></tr>
+<tr class="r"><td class="l">&nbsp;</td><td class="r"></td><td class="r"></td></tr>
+<tr class="t"><td class="l">Total sources</td><td class="r"><span data-n="srcs" data-k="derived" data-from="sen,sn,roll,spon">16,061</span></td><td class="r"><span data-n="st" data-k="derived" data-from="s1,s2,s3,s4">100.0%</span></td></tr>
+</table>
+</div></div>
+<h2>How each line was set</h2>
+<p><b>Purchase price.</b> <span data-n="mult" data-k="input" data-from="">6.4x</span> trailing EBITDA of <span data-n="ebt__r1" data-k="restated" data-from="ebt">$2.22M</span>, or <span data-n="price__r1" data-k="restated" data-from="price">$14.21M</span>. <b>Senior loan.</b> <span data-n="senx" data-k="input" data-from="">3.5x</span> the same EBITDA. The lender charges a fee of <span data-n="feep" data-k="input" data-from="">1.5%</span> of the loan. <b>Seller note.</b> <span data-n="snp" data-k="input" data-from="">10%</span> of the purchase price, subordinated to the senior loan. <b>Seller reinvestment.</b> <span data-n="roll__r1" data-k="restated" data-from="roll">$1.5M</span> of the proceeds goes back into the new holding company on the same terms as our own money. <b>Halfmoon equity.</b> The balancing figure.</p>
+<h2>The sites</h2>
+<table class="">
+<caption>Trailing twelve months to November 2025</caption>
+<tr class="h"><th class="l">Site</th><th class="r">Cars washed</th><th class="r">EBITDA ($ in thousands)</th><th class="r">EBITDA per car ($)</th></tr>
+<tr class="r"><td class="l">Riverside</td><td class="r"><span data-n="cars1" data-k="input" data-from="">118,400</span></td><td class="r"><span data-n="eb1" data-k="input" data-from="">742</span></td><td class="r"><span data-n="epc1" data-k="derived" data-from="eb1,cars1">$6.27</span></td></tr>
+<tr class="r"><td class="l">Houston Lake</td><td class="r"><span data-n="cars2" data-k="input" data-from="">104,900</span></td><td class="r"><span data-n="eb2" data-k="input" data-from="">651</span></td><td class="r"><span data-n="epc2" data-k="derived" data-from="eb2,cars2">$6.21</span></td></tr>
+<tr class="r"><td class="l">Pio Nono</td><td class="r"><span data-n="cars3" data-k="input" data-from="">87,300</span></td><td class="r"><span data-n="eb3" data-k="input" data-from="">483</span></td><td class="r"><span data-n="epc3" data-k="derived" data-from="eb3,cars3">$5.53</span></td></tr>
+<tr class="r"><td class="l">Gray Highway</td><td class="r"><span data-n="cars4" data-k="input" data-from="">71,600</span></td><td class="r"><span data-n="eb4" data-k="input" data-from="">344</span></td><td class="r"><span data-n="epc4" data-k="derived" data-from="eb4,cars4">$4.80</span></td></tr>
+<tr class="t"><td class="l">Total</td><td class="r"><span data-n="carst" data-k="derived" data-from="cars1,cars2,cars3,cars4">382,200</span></td><td class="r"><span data-n="ebt" data-k="derived" data-from="eb1,eb2,eb3,eb4">2,220</span></td><td class="r"><span data-n="epct" data-k="derived" data-from="ebt,carst">$5.81</span></td></tr>
+</table>
+<p>Gray Highway opened in 2023 and is still building its membership base. The average per car in the last row is total EBITDA over total cars, not the average of the four figures above it.</p>
+<div class="foot">Halfmoon Tunnel Partners – internal financing note, January 2026 – page 1 of 2. Amounts are calculated in dollars and shown in thousands; columns may not add due to rounding.</div>
+</section>
+<section class="page ">
+<h1>Marrowby Car Wash Group</h1><p class="sub">Ownership and debt capacity</p>
+<h2>Ownership after closing</h2>
+<p>Common equity consists of our check of <span data-n="spon__r1" data-k="restated" data-from="spon">$5.37M</span> and the seller&rsquo;s <span data-n="roll__r2" data-k="restated" data-from="roll">$1.50M</span>. We will hold <span data-n="own" data-k="derived" data-from="spon,roll">78.2%</span> and the seller <span data-n="owr" data-k="derived" data-from="roll,spon">21.8%</span>. Management options are not included; a pool will be agreed after closing and will dilute both holders equally.</p>
+<h2>Leverage</h2>
+<p>The senior loan is <span data-n="senx__r1" data-k="restated" data-from="senx">3.5x</span> EBITDA. Adding the seller note brings total debt to <span data-n="lev" data-k="derived" data-from="sen,sn,ebt">4.14x</span>.</p>
+<h2>First-year debt service</h2>
+<table class="">
+<caption>$ in thousands</caption>
+<tr class="h"><th class="l"></th><th class="r">Base case</th><th class="r">EBITDA down <span data-n="dn" data-k="input" data-from="">10%</span></th></tr>
+<tr class="r"><td class="l">EBITDA</td><td class="r"><span data-n="ebt__r2" data-k="restated" data-from="ebt">2,220</span></td><td class="r"><span data-n="ebd" data-k="derived" data-from="ebt,dn">1,998</span></td></tr>
+<tr class="r"><td class="l">Maintenance capital expenditures</td><td class="r"><span data-n="mcx" data-k="input" data-from="">−240</span></td><td class="r"><span data-n="mcx__r1" data-k="restated" data-from="mcx">−240</span></td></tr>
+<tr class="r"><td class="l">Tax distributions</td><td class="r"><span data-n="txd" data-k="input" data-from="">−210</span></td><td class="r"><span data-n="txd__r1" data-k="restated" data-from="txd">−210</span></td></tr>
+<tr class="t"><td class="l">Cash available for debt service</td><td class="r"><span data-n="cfa" data-k="derived" data-from="ebt,mcx,txd">1,770</span></td><td class="r"><span data-n="cfd" data-k="derived" data-from="ebd,mcx,txd">1,548</span></td></tr>
+<tr class="r"><td class="l">Senior interest at <span data-n="r1" data-k="input" data-from="">8.25%</span></td><td class="r"><span data-n="i1" data-k="derived" data-from="sen,r1">641</span></td><td class="r"><span data-n="i1__r1" data-k="restated" data-from="i1">641</span></td></tr>
+<tr class="r"><td class="l">Seller note interest at <span data-n="r2" data-k="input" data-from="">5.00%</span></td><td class="r"><span data-n="i2" data-k="derived" data-from="sn,r2">71</span></td><td class="r"><span data-n="i2__r1" data-k="restated" data-from="i2">71</span></td></tr>
+<tr class="r"><td class="l">Senior principal, <span data-n="amp" data-k="input" data-from="">7%</span> of the original loan</td><td class="r"><span data-n="am" data-k="derived" data-from="sen,amp">544</span></td><td class="r"><span data-n="am__r1" data-k="restated" data-from="am">544</span></td></tr>
+<tr class="t"><td class="l">Debt service</td><td class="r"><span data-n="ds" data-k="derived" data-from="i1,i2,am">1,256</span></td><td class="r"><span data-n="ds__r1" data-k="restated" data-from="ds">1,256</span></td></tr>
+<tr class="t"><td class="l">Coverage</td><td class="r"><span data-n="dscr" data-k="derived" data-from="cfa,ds">1.41x</span></td><td class="r"><span data-n="dsd" data-k="derived" data-from="cfd,ds">1.23x</span></td></tr>
+</table>
+<p>Interest is worked out on opening balances, which overstates it slightly because the senior loan amortizes monthly. Tax distributions are held constant in the downside, although lower profit would reduce them.</p>
+<p>The senior lender requires coverage of at least <span data-n="cov" data-k="input" data-from="">1.20x</span>. The base case clears it comfortably, and a <span data-n="dn__r1" data-k="restated" data-from="dn">10%</span> fall in EBITDA leaves a thin but positive cushion. The seller note pays interest only until the senior loan is repaid.</p>
+<h2>Points still open</h2>
+<p>The environmental report on the Pio Nono reclaim tank is due on January 23. The lender has asked for an appraisal of the four parcels, which are being purchased with the business. If the fifth site does not go ahead, uses and our equity both fall by <span data-n="tun__r1" data-k="restated" data-from="tun">$0.9M</span>, and the debt figures above do not change.</p>
+<div class="foot">Halfmoon Tunnel Partners – internal financing note, January 2026 – page 2 of 2. Amounts are calculated in dollars and shown in thousands; columns may not add due to rounding.</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"hash":"8c28a5285f25b62d","text":"#93 | Wrong: the base-case terminal value present value should be 2,901, not 2,905. 6,346 × 0.4571 = 2,901, which matches #113. With 2,905, the column sums to 5,007, not the stated enterprise value of 5,003 (#94, #116).","cost":0.0031631000000000003,"seconds":22.042,"output":5123}

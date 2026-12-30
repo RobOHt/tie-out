@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Lantern</title>
+<style>
+@page { size: letter; margin: 0.7in 0.8in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { min-height: 9.45in; display: flex; flex-direction: column; break-after: page; }
+.page:last-of-type { break-after: auto; }
+.foot { margin-top: auto; padding-top: 8pt; }
+table { border-collapse: collapse; width: 100%; }
+td, th { vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.l, th.l { text-align: left; }
+span[data-n] { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; } .page { background: #fff; width: 8.5in; margin: 14px auto; padding: 0.7in 0.8in; min-height: 11in; } }
+
+body { font: 9.6pt/1.42 'Trebuchet MS', Verdana, sans-serif; color: #17323a; }
+.bar { background: #0f5563; color: #fff; padding: 14pt 16pt; }
+.bar h1 { margin: 0; font-size: 22pt; } .bar p { margin: 3pt 0 0; font-size: 11pt; }
+.cols { display: flex; gap: 18pt; margin-top: 14pt; }
+.main { flex: 1.6; } .side { flex: 1; background: #e6f0f2; padding: 10pt 12pt; }
+h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.06em; color: #0f5563; margin: 0 0 5pt; }
+.main h2 { margin-top: 10pt; }
+.kpi { margin: 0 0 9pt; } .kpi b { font-size: 16pt; display: block; line-height: 1.1; }
+p { margin: 0 0 7pt; } table { font-size: 9pt; margin: 4pt 0 6pt; }
+th { border-bottom: 2px solid #0f5563; padding: 3pt; } td { padding: 3pt; border-bottom: 1px dotted #8fb2ba; }
+tr.t td { font-weight: bold; }
+.foot { font-size: 7.6pt; color: #56727a; }
+</style>
+</head>
+<body>
+<section class="page ">
+<div class="bar"><h1>Project Lantern</h1><p>Full-service dental laboratory, US Southwest</p></div>
+<div class="cols"><div class="main">
+<h2>The business</h2>
+<p>Lantern makes crowns, bridges, implant restorations and removable dentures for general dentists and specialists. It shipped <span data-n="units" data-k="input" data-from="">38,400</span> units in 2025 at an average of <span data-n="avgp" data-k="derived" data-from="rev25,units">$164</span> each. Digital cases, received as scans rather than impressions, made up <span data-n="dig" data-k="input" data-from="">58%</span> of 2025 sales, or about <span data-n="digr" data-k="derived" data-from="dig,rev25">$3.6M</span>.</p>
+<h2>Financial summary</h2>
+<table class="fin">
+<tr class="h"><th class="l">Calendar year, $ in thousands</th><th class="r">2023</th><th class="r">2024</th><th class="r">2025</th></tr>
+<tr class="r"><td class="l">Net sales</td><td class="r"><span data-n="rev23" data-k="input" data-from="">$5,318</span></td><td class="r"><span data-n="rev24" data-k="input" data-from="">$5,742</span></td><td class="r"><span data-n="rev25" data-k="input" data-from="">$6,287</span></td></tr>
+<tr class="r"><td class="l">Growth</td><td class="r">n/a</td><td class="r"><span data-n="g24" data-k="derived" data-from="rev24,rev23">8.0%</span></td><td class="r"><span data-n="g25" data-k="derived" data-from="rev25,rev24">9.5%</span></td></tr>
+<tr class="t"><td class="l">Adjusted EBITDA</td><td class="r"><span data-n="ae23" data-k="input" data-from="">$893</span></td><td class="r"><span data-n="ae24" data-k="input" data-from="">$1,022</span></td><td class="r"><span data-n="ae25" data-k="input" data-from="">$1,196</span></td></tr>
+<tr class="r"><td class="l">Margin</td><td class="r"><span data-n="m23" data-k="derived" data-from="ae23,rev23">17%</span></td><td class="r"><span data-n="m24" data-k="derived" data-from="ae24,rev24">18%</span></td><td class="r"><span data-n="m25" data-k="derived" data-from="ae25,rev25">19%</span></td></tr>
+</table>
+<p>Sales have grown <span data-n="cag" data-k="derived" data-from="rev23,rev25">8.7%</span> a year since 2023 with no acquisitions. Margin gains came from in-house milling, which replaced work once sent to outside labs.</p>
+<h2>Why it is attractive</h2>
+<p><b>Sticky accounts.</b> Lantern served <span data-n="cli" data-k="input" data-from="">312</span> practices at the end of 2025. It won <span data-n="new" data-k="input" data-from="">41</span> during the year and lost <span data-n="lost" data-k="input" data-from="">17</span>, a net gain of <span data-n="net" data-k="derived" data-from="new,lost">24</span>.</p>
+<p><b>Spread of customers.</b> The ten largest accounts bring in <span data-n="top" data-k="input" data-from="">23%</span> of net sales. None is above <span data-n="t5" data-k="input" data-from="">5%</span>.</p>
+<p><b>Light capital needs.</b> Capital spending was <span data-n="cx" data-k="input" data-from="">$164,000</span> in 2025, or <span data-n="cxp" data-k="derived" data-from="cx,rev25">2.6%</span> of net sales. The milling center has room for a second shift.</p>
+<h2>The transaction</h2>
+<p>The founder wishes to sell all of the company and will stay for up to eighteen months. A minority reinvestment would be considered. No price guidance is being given at this stage.</p>
+</div><div class="side">
+<h2>At a glance</h2>
+<p class="kpi"><b><span data-n="rev25__r1" data-k="restated" data-from="rev25">$6.3M</span></b>2025 net sales</p>
+<p class="kpi"><b><span data-n="ae25__r1" data-k="restated" data-from="ae25">$1.2M</span></b>2025 adjusted EBITDA</p>
+<p class="kpi"><b><span data-n="m25__r1" data-k="restated" data-from="m25">19%</span></b>adjusted EBITDA margin</p>
+<p class="kpi"><b><span data-n="staff" data-k="input" data-from="">47</span></b>full-time employees</p>
+<p class="kpi"><b><span data-n="rpe" data-k="derived" data-from="rev25,staff">$134K</span></b>net sales per employee</p>
+<p class="kpi"><b><span data-n="cli__r1" data-k="restated" data-from="cli">312</span></b>dental practices served</p>
+<h2 style="margin-top:14pt">Next steps</h2>
+<p>Parties that sign a confidentiality agreement will receive a full information memorandum. First-round indications are due on May 8, 2026.</p>
+<p>Contact:<br>Fairlamb Oates Advisory<br>Phoenix, Arizona</p>
+</div></div>
+<div class="foot">Adjusted EBITDA excludes the founder&rsquo;s salary above market and one-time software conversion costs. Based on unaudited management accounts. This summary is for information only and is not an offer to sell securities. Percentages are rounded.</div>
+</section>
+</body>
+</html>

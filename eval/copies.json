@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "01-quillfen-valuation-report",
+  "doc": "01-quillfen-valuation-report",
+  "set": "A"
+ },
+ {
+  "id": "01-quillfen-valuation-report__1",
+  "doc": "01-quillfen-valuation-report",
+  "set": "A",
+  "key": "tx1",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "(61,000)",
+  "now": "(60,100)"
+ },
+ {
+  "id": "01-quillfen-valuation-report__2",
+  "doc": "01-quillfen-valuation-report",
+  "set": "A",
+  "key": "ev__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "4,432,500",
+  "now": "4,255,400"
+ },
+ {
+  "id": "01-quillfen-valuation-report__3",
+  "doc": "01-quillfen-valuation-report",
+  "set": "A",
+  "key": "wacc",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "18.2%",
+  "now": "18.6%"
+ },
+ {
+  "id": "01-quillfen-valuation-report__4",
+  "doc": "01-quillfen-valuation-report",
+  "set": "A",
+  "key": "xs23",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "85,000",
+  "now": "80,500"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "A"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials__1",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "A",
+  "key": "mfs25",
+  "role": "derived",
+  "kind": "old version",
+  "was": "30.8%",
+  "now": "29.6%"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials__2",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "A",
+  "key": "rev23__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "14,863",
+  "now": "14,866"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials__3",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "A",
+  "key": "eb25",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "2,474",
+  "now": "2,447"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials__4",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "A",
+  "key": "own25",
+  "role": "input",
+  "kind": "old version",
+  "was": "225",
+  "now": "215"
+ },
+ {
+  "id": "03-project-lantern-teaser",
+  "doc": "03-project-lantern-teaser",
+  "set": "A"
+ },
+ {
+  "id": "03-project-lantern-teaser__1",
+  "doc": "03-project-lantern-teaser",
+  "set": "A",
+  "key": "m23",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "17%",
+  "now": "14%"
+ },
+ {
+  "id": "03-project-lantern-teaser__2",
+  "doc": "03-project-lantern-teaser",
+  "set": "A",
+  "key": "ae25__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "$1.2M",
+  "now": "$2.1M"
+ },
+ {
+  "id": "03-project-lantern-teaser__3",
+  "doc": "03-project-lantern-teaser",
+  "set": "A",
+  "key": "cag",
+  "role": "derived",
+  "kind": "old version",
+  "was": "8.7%",
+  "now": "8.3%"
+ },
+ {
+  "id": "03-project-lantern-teaser__4",
+  "doc": "03-project-lantern-teaser",
+  "set": "A",
+  "key": "cx",
+  "role": "input",
+  "kind": "last digit",
+  "was": "$164,000",
+  "now": "$166,000"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "A"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings__1",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "A",
+  "key": "mg23",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "14.2%",
+  "now": "41.2%"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings__2",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "A",
+  "key": "rev25__r2",
+  "role": "restated",
+  "kind": "old version",
+  "was": "9,642,800",
+  "now": "8,497,400"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings__3",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "A",
+  "key": "unx",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "16,400",
+  "now": "16,200"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings__4",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "A",
+  "key": "stx",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "(412,900)",
+  "now": "(421,900)"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "A"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent__1",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "A",
+  "key": "cp",
+  "role": "derived",
+  "kind": "old version",
+  "was": "80%",
+  "now": "70%"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent__2",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "A",
+  "key": "adj__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "$1,284,000",
+  "now": "$1,281,000"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent__3",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "A",
+  "key": "int2",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "$36,835",
+  "now": "$36,385"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent__4",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "A",
+  "key": "rentm",
+  "role": "input",
+  "kind": "old version",
+  "was": "$14,200",
+  "now": "$13,300"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "A"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses__1",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "A",
+  "key": "s4",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "33.4%",
+  "now": "33.8%"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses__2",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "A",
+  "key": "txd__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "−210",
+  "now": "−201"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses__3",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "A",
+  "key": "sn",
+  "role": "derived",
+  "kind": "old version",
+  "was": "1,421",
+  "now": "1,363"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses__4",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "A",
+  "key": "r1",
+  "role": "input",
+  "kind": "last digit",
+  "was": "8.25%",
+  "now": "8.27%"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "A"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg__1",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "A",
+  "key": "nw9",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "3,781",
+  "now": "7,381"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg__2",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "A",
+  "key": "fin__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "15,375",
+  "now": "17,056"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg__3",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "A",
+  "key": "fin",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "$15,375",
+  "now": "$15,373"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg__4",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "A",
+  "key": "ap6",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "(2,201)",
+  "now": "(2,021)"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "A"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison__1",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "A",
+  "key": "g1",
+  "role": "derived",
+  "kind": "old version",
+  "was": "$1,131,000",
+  "now": "$1,087,000"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison__2",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "A",
+  "key": "cash4__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "$7,290,000",
+  "now": "$7,270,000"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison__3",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "A",
+  "key": "hl1",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "$8,100,000",
+  "now": "$8,010,000"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison__4",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "A",
+  "key": "eb",
+  "role": "input",
+  "kind": "old version",
+  "was": "$1,620,000",
+  "now": "$1,680,000"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "A"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary__1",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "A",
+  "key": "ptv",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "2,901",
+  "now": "2,905"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary__2",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "A",
+  "key": "spv__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "2,102",
+  "now": "2,012"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary__3",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "A",
+  "key": "pv28",
+  "role": "derived",
+  "kind": "old version",
+  "was": "450",
+  "now": "420"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary__4",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "A",
+  "key": "th",
+  "role": "input",
+  "kind": "last digit",
+  "was": "3,305",
+  "now": "3,308"
+ },
+ {
+  "id": "10-two-rivet-asset-stock-allocation",
+  "doc": "10-two-rivet-asset-stock-allocation",
+  "set": "A"
+ },
+ {
+  "id": "10-two-rivet-asset-stock-allocation__1",
+  "doc": "10-two-rivet-asset-stock-allocation",
+  "set": "A",
+  "key": "intan",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "$4,628,000",
+  "now": "$4,682,000"
+ },
+ {
+  "id": "10-two-rivet-asset-stock-allocation__2",
+  "doc": "10-two-rivet-asset-stock-allocation",
+  "set": "A",
+  "key": "liab__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "$312,000",
+  "now": "$283,000"
+ },
+ {
+  "id": "10-two-rivet-asset-stock-allocation__3",
+  "doc": "10-two-rivet-asset-stock-allocation",
+  "set": "A",
+  "key": "capg",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "$4,478,000",
+  "now": "$4,475,000"
+ },
+ {
+  "id": "10-two-rivet-asset-stock-allocation__4",
+  "doc": "10-two-rivet-asset-stock-allocation",
+  "set": "A",
+  "key": "price",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "$6,480,000",
+  "now": "$4,680,000"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "A"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary__1",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "A",
+  "key": "ds",
+  "role": "derived",
+  "kind": "old version",
+  "was": "1,699",
+  "now": "1,886"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary__2",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "A",
+  "key": "eb25__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "3,180",
+  "now": "3,160"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary__3",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "A",
+  "key": "lev",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "2.69x",
+  "now": "2.96x"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary__4",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "A",
+  "key": "rvr",
+  "role": "input",
+  "kind": "old version",
+  "was": "8.50%",
+  "now": "9.00%"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "A"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule__1",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "A",
+  "key": "g3",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "7.9%",
+  "now": "8.3%"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule__2",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "A",
+  "key": "mxp2__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "$350,000",
+  "now": "$530,000"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule__3",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "A",
+  "key": "th3",
+  "role": "derived",
+  "kind": "old version",
+  "was": "$2,430,000",
+  "now": "$2,360,000"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule__4",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "A",
+  "key": "b2",
+  "role": "input",
+  "kind": "last digit",
+  "was": "$2,590,000",
+  "now": "$2,560,000"
+ },
+ {
+  "id": "13-verchaleur-earnings-review",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "B"
+ },
+ {
+  "id": "13-verchaleur-earnings-review__1",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "B",
+  "key": "eb25",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "1,570",
+  "now": "1,750"
+ },
+ {
+  "id": "13-verchaleur-earnings-review__2",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "B",
+  "key": "gm25__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "21.6%",
+  "now": "23.9%"
+ },
+ {
+  "id": "13-verchaleur-earnings-review__3",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "B",
+  "key": "nm24",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "6.6%",
+  "now": "6.4%"
+ },
+ {
+  "id": "13-verchaleur-earnings-review__4",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "B",
+  "key": "e3",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "263",
+  "now": "623"
+ },
+ {
+  "id": "14-project-halyard-teaser",
+  "doc": "14-project-halyard-teaser",
+  "set": "B"
+ },
+ {
+  "id": "14-project-halyard-teaser__1",
+  "doc": "14-project-halyard-teaser",
+  "set": "B",
+  "key": "rv",
+  "role": "derived",
+  "kind": "old version",
+  "was": "$3,420,000",
+  "now": "$3,100,000"
+ },
+ {
+  "id": "14-project-halyard-teaser__2",
+  "doc": "14-project-halyard-teaser",
+  "set": "B",
+  "key": "rv__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "3,420,000",
+  "now": "3,440,000"
+ },
+ {
+  "id": "14-project-halyard-teaser__3",
+  "doc": "14-project-halyard-teaser",
+  "set": "B",
+  "key": "m3",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "18%",
+  "now": "81%"
+ },
+ {
+  "id": "14-project-halyard-teaser__4",
+  "doc": "14-project-halyard-teaser",
+  "set": "B",
+  "key": "sl",
+  "role": "input",
+  "kind": "old version",
+  "was": "214",
+  "now": "195"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "B"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share__1",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "B",
+  "key": "cf5",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "2,060",
+  "now": "2,100"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share__2",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "B",
+  "key": "ps__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "$10.85",
+  "now": "$10.58"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share__3",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "B",
+  "key": "opc",
+  "role": "derived",
+  "kind": "old version",
+  "was": "360",
+  "now": "330"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share__4",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "B",
+  "key": "r",
+  "role": "input",
+  "kind": "last digit",
+  "was": "13.5%",
+  "now": "13.2%"
+ },
+ {
+  "id": "16-basaltic-offer-letter",
+  "doc": "16-basaltic-offer-letter",
+  "set": "B"
+ },
+ {
+  "id": "16-basaltic-offer-letter__1",
+  "doc": "16-basaltic-offer-letter",
+  "set": "B",
+  "key": "a1",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "$682,000",
+  "now": "$680,200"
+ },
+ {
+  "id": "16-basaltic-offer-letter__2",
+  "doc": "16-basaltic-offer-letter",
+  "set": "B",
+  "key": "ev__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "$9,477,000",
+  "now": "$8,970,000"
+ },
+ {
+  "id": "16-basaltic-offer-letter__3",
+  "doc": "16-basaltic-offer-letter",
+  "set": "B",
+  "key": "rov",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "($1,485,240)",
+  "now": "($1,485,220)"
+ },
+ {
+  "id": "16-basaltic-offer-letter__4",
+  "doc": "16-basaltic-offer-letter",
+  "set": "B",
+  "key": "r1",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "$742,000",
+  "now": "$472,000"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "B"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials__1",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "B",
+  "key": "wc24",
+  "role": "derived",
+  "kind": "old version",
+  "was": "$1,155",
+  "now": "$1,218"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials__2",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "B",
+  "key": "eb26__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "1,980",
+  "now": "2,000"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials__3",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "B",
+  "key": "bt",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "5,920",
+  "now": "5,902"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials__4",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "B",
+  "key": "ar24",
+  "role": "input",
+  "kind": "old version",
+  "was": "1,480",
+  "now": "1,360"
+ },
+ {
+  "id": "18-gullwater-credit-paper",
+  "doc": "18-gullwater-credit-paper",
+  "set": "B"
+ },
+ {
+  "id": "18-gullwater-credit-paper__1",
+  "doc": "18-gullwater-credit-paper",
+  "set": "B",
+  "key": "in2",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "158,920",
+  "now": "158,900"
+ },
+ {
+  "id": "18-gullwater-credit-paper__2",
+  "doc": "18-gullwater-credit-paper",
+  "set": "B",
+  "key": "in1__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "$198,650",
+  "now": "$196,850"
+ },
+ {
+  "id": "18-gullwater-credit-paper__3",
+  "doc": "18-gullwater-credit-paper",
+  "set": "B",
+  "key": "dw",
+  "role": "derived",
+  "kind": "old version",
+  "was": "2.15",
+  "now": "1.91"
+ },
+ {
+  "id": "18-gullwater-credit-paper__4",
+  "doc": "18-gullwater-credit-paper",
+  "set": "B",
+  "key": "fp",
+  "role": "input",
+  "kind": "last digit",
+  "was": "0.75%",
+  "now": "0.71%"
+ },
+ {
+  "id": "19-cedarholt-valuation-report",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "B"
+ },
+ {
+  "id": "19-cedarholt-valuation-report__1",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "B",
+  "key": "vi",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "$3,909,476",
+  "now": "$3,909,467"
+ },
+ {
+  "id": "19-cedarholt-valuation-report__2",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "B",
+  "key": "rs__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "0.60x",
+  "now": "0.70x"
+ },
+ {
+  "id": "19-cedarholt-valuation-report__3",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "B",
+  "key": "ebit",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "725,000",
+  "now": "728,000"
+ },
+ {
+  "id": "19-cedarholt-valuation-report__4",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "B",
+  "key": "ms",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "4.7x",
+  "now": "7.4x"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "B"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained__1",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "B",
+  "key": "t1",
+  "role": "derived",
+  "kind": "old version",
+  "was": "$480,000",
+  "now": "$530,000"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained__2",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "B",
+  "key": "cap__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "$1,380,000",
+  "now": "$1,410,000"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained__3",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "B",
+  "key": "pa3",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "$966,000",
+  "now": "$960,600"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained__4",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "B",
+  "key": "nw2",
+  "role": "input",
+  "kind": "old version",
+  "was": "$815,000",
+  "now": "$783,000"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "B"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg__1",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "B",
+  "key": "nw3",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "1,769",
+  "now": "1,773"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg__2",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "B",
+  "key": "nw5__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "$3,223",
+  "now": "$2,323"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg__3",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "B",
+  "key": "gap",
+  "role": "derived",
+  "kind": "old version",
+  "was": "$848",
+  "now": "$756"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg__4",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "B",
+  "key": "s25",
+  "role": "input",
+  "kind": "last digit",
+  "was": "$10,460",
+  "now": "$10,490"
+ },
+ {
+  "id": "22-cumberwick-closing-funds",
+  "doc": "22-cumberwick-closing-funds",
+  "set": "B"
+ },
+ {
+  "id": "22-cumberwick-closing-funds__1",
+  "doc": "22-cumberwick-closing-funds",
+  "set": "B",
+  "key": "cv",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "1.61x",
+  "now": "1.16x"
+ },
+ {
+  "id": "22-cumberwick-closing-funds__2",
+  "doc": "22-cumberwick-closing-funds",
+  "set": "B",
+  "key": "sn__r1",
+  "role": "restated",
+  "kind": "old version",
+  "was": "($465,000)",
+  "now": "($515,000)"
+ },
+ {
+  "id": "22-cumberwick-closing-funds__3",
+  "doc": "22-cumberwick-closing-funds",
+  "set": "B",
+  "key": "lat",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "$5,679,800",
+  "now": "$5,679,400"
+ },
+ {
+  "id": "22-cumberwick-closing-funds__4",
+  "doc": "22-cumberwick-closing-funds",
+  "set": "B",
+  "key": "eb",
+  "role": "input",
+  "kind": "swapped digits",
+  "was": "$1,240,000",
+  "now": "$1,420,000"
+ },
+ {
+  "id": "23-tannersworth-bid-review",
+  "doc": "23-tannersworth-bid-review",
+  "set": "B"
+ },
+ {
+  "id": "23-tannersworth-bid-review__1",
+  "doc": "23-tannersworth-bid-review",
+  "set": "B",
+  "key": "ta",
+  "role": "derived",
+  "kind": "old version",
+  "was": "7.85",
+  "now": "7.15"
+ },
+ {
+  "id": "23-tannersworth-bid-review__2",
+  "doc": "23-tannersworth-bid-review",
+  "set": "B",
+  "key": "hc__r1",
+  "role": "restated",
+  "kind": "last digit",
+  "was": "30%",
+  "now": "70%"
+ },
+ {
+  "id": "23-tannersworth-bid-review__3",
+  "doc": "23-tannersworth-bid-review",
+  "set": "B",
+  "key": "h1",
+  "role": "derived",
+  "kind": "swapped digits",
+  "was": "17,500",
+  "now": "15,700"
+ },
+ {
+  "id": "23-tannersworth-bid-review__4",
+  "doc": "23-tannersworth-bid-review",
+  "set": "B",
+  "key": "b5",
+  "role": "input",
+  "kind": "old version",
+  "was": "8",
+  "now": "9"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "B"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale__1",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "B",
+  "key": "dist",
+  "role": "derived",
+  "kind": "last digit",
+  "was": "$3,582,150",
+  "now": "$3,582,110"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale__2",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "B",
+  "key": "rf__r1",
+  "role": "restated",
+  "kind": "swapped digits",
+  "was": "$422,479",
+  "now": "$422,749"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale__3",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "B",
+  "key": "sk",
+  "role": "derived",
+  "kind": "old version",
+  "was": "82.3%",
+  "now": "76.3%"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale__4",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "B",
+  "key": "hf",
+  "role": "input",
+  "kind": "last digit",
+  "was": "50%",
+  "now": "10%"
+ }
+]
