@@ -42,7 +42,10 @@ export function settled(doc: Doc, results: Result[], now: Map<number, number>, c
   const tokens = index(doc)
   return results.filter((r) => {
     if (r.verdict !== 'off' || changed.has(r.rule.id) || !inputs(r.rule).some((i) => now.has(i))) return false
-    return check(r.rule, tokens, { thousands: doc.thousands, values: now }).verdict !== 'off'
+    // The figure itself stays as printed. Only what it is made from has moved.
+    const values = new Map(now)
+    values.delete(r.rule.id)
+    return check(r.rule, tokens, { scales: doc.scales, values }).verdict !== 'off'
   })
 }
 
@@ -50,7 +53,7 @@ export function settled(doc: Doc, results: Result[], now: Map<number, number>, c
 export function printLike(t: Token, value: number): string {
   const body = t.text.match(/\d[\d,]*(\.\d+)?/)![0]
   const decimals = body.includes('.') ? body.length - body.indexOf('.') - 1 : 0
-  const scale = t.unit === 'percent' ? 0.01 : unitOf(t.text)
+  const scale = t.unit === 'percent' ? percent(t) : unitOf(t.text)
   let n = Math.abs(value) / scale
   if (!decimals) {
     const unit = Math.max(1, (t.soft * 2) / scale)
@@ -63,10 +66,12 @@ export function printLike(t: Token, value: number): string {
   return wasNegative ? out.replace(/^\(\s*|\s*\)$/g, '').replace(/^[-−–]\s?/, '') : `(${out})`
 }
 
+const percent = (t: Token) => (/bps|basis/i.test(t.text) ? 0.0001 : 0.01)
+
 function unitOf(text: string): number {
-  if (/(bn|b|billion)\)?$/i.test(text)) return 1e9
-  if (/(mm|m|million)\)?$/i.test(text)) return 1e6
-  if (/(k|thousand)\)?$/i.test(text)) return 1e3
+  if (/(bn|b|billions?)\)?$/i.test(text)) return 1e9
+  if (/(mm|m|millions?)\)?$/i.test(text)) return 1e6
+  if (/(k|thousands?)\)?$/i.test(text)) return 1e3
   return 1
 }
 
@@ -76,7 +81,7 @@ export function typed(t: Token, input: string): number | null {
   if (!m) return null
   const n = Number(m[3]) * (m[1] || m[2] ? -1 : 1)
   const suffix = (m[4] ?? '').toLowerCase()
-  if (t.unit === 'percent') return n / 100
+  if (t.unit === 'percent') return n * (suffix === '%' ? 0.01 : percent(t))
   if (suffix && !'%x×'.includes(suffix)) return n * unitOf(suffix)
   return n * unitOf(t.text)
 }

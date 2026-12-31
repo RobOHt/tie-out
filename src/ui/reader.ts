@@ -40,19 +40,19 @@ export async function savedReading(doc: Doc): Promise<Reading | null> {
 }
 
 /** Asks the live model and reports the rules as they are written. */
-export async function readLive(doc: Doc, signal: AbortSignal, step: (rules: Rule[], stage: 'first' | 'second') => void): Promise<Rule[]> {
+export async function readLive(doc: Doc, signal: AbortSignal, step: (rules: Rule[], stage: 'first' | 'second') => void): Promise<{ rules: Rule[]; reviewed: boolean }> {
   const text = numbered(doc)
   const first = await stream({ text }, signal, (sofar) => step(readRules(sofar, doc), 'first'))
   const rules = readRules(first, doc)
   if (!rules.length) throw new Trouble('The model found nothing to check in this document. Trying again sometimes helps.')
   const { broken, open } = secondLook(doc, rules)
   step(rules, 'second')
-  if (!broken.length && !open.length) return rules
+  if (!broken.length && !open.length) return { rules, reviewed: true }
   try {
-    return settle(rules, await stream({ text, broken, open: open.slice(0, 300) }, signal, () => {}), doc)
+    return { rules: settle(rules, await stream({ text, broken: broken.slice(0, 100), open: open.slice(0, 200) }, signal, () => {}), doc), reviewed: true }
   } catch (e) {
     if (signal.aborted) throw e
-    return rules
+    return { rules, reviewed: false }
   }
 }
 

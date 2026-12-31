@@ -1,0 +1,1 @@
+{"hash":"bc5967c0b72ba978","text":"#41 | Printed as 3,756,000, but the memo is in thousands and the row computes to 2,674 + 3,215 − 2,133 = 3,756. The stray \",000\" overstates it by a factor of 1,000.","cost":0.0021799999999999996,"seconds":14.185,"output":3234}

@@ -50,7 +50,8 @@ export function findings(way: Way, text: string, doc: Doc, second?: string): Fin
 export async function score(way: Way, model: string, sets: string, take = 1, verbose = false, flag = ''): Promise<Row[]> {
   const copies = readCopies(sets)
   const rows: Row[] = []
-  const loaded = await Promise.all(copies.map(async (c) => [c.id, await load(`scratch/pdf/${c.id}.pdf`)] as const))
+  const needed = [...new Set(copies.flatMap((c) => [c.id, c.doc]))]
+  const loaded = await Promise.all(needed.map(async (id) => [id, await load(`scratch/pdf/${id}.pdf`)] as const))
   const docs = new Map(loaded)
   for (const copy of copies) {
     const file = answerFile(way, model, copy.id, take)
@@ -59,7 +60,7 @@ export async function score(way: Way, model: string, sets: string, take = 1, ver
     const doc = docs.get(copy.id)!
     const original = docs.get(copy.doc)!
     const found = findings(way, a.text, doc, flag === 'first' ? undefined : a.second)
-    const changed = copy.key ? doc.tokens.find((t, i) => t.text !== original.tokens[i].text)!.id : -1
+    const changed = copy.key ? (doc.tokens.find((t, i) => t.text !== original.tokens[i]?.text)?.id ?? -1) : -1
     // Changing an input breaks the figures made from it, so naming one of those is a catch as well.
     const near = new Set([changed])
     const after = new Set<number>()
@@ -106,13 +107,14 @@ if (import.meta.main) {
   const caught = (rs: Row[]) => rs.filter((r) => r.caught).length
   const pinned = planted.filter((r) => r.pinned).length
   console.log(`${way} ${model} set ${sets}: caught ${caught(planted)} of ${planted.length}, named the exact number in ${pinned}`)
-  for (const k of ['swapped digits', 'old version', 'last digit']) {
+  for (const k of ['swapped digits', 'old version', 'last digit', 'wrong sign', 'a thousand times off']) {
     const rs = planted.filter((r) => r.copy.kind === k)
-    console.log(`  ${k.padEnd(16)} ${caught(rs)} of ${rs.length}`)
+    if (!rs.length) continue
+    console.log(`  ${k.padEnd(20)} ${caught(rs)} of ${rs.length}`)
   }
   for (const k of ['derived', 'restated', 'input']) {
     const rs = planted.filter((r) => r.copy.role === k)
-    console.log(`  ${k.padEnd(16)} ${caught(rs)} of ${rs.length}`)
+    console.log(`  ${k.padEnd(20)} ${caught(rs)} of ${rs.length}`)
   }
   const total = (f: (r: Row) => number) => rows.reduce((s, r) => s + f(r), 0)
   const cleanAlarms = clean.filter((r) => r.alarms > 0).length

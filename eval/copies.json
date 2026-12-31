@@ -2226,5 +2226,435 @@
     "now": "$3,582,120"
    }
   ]
+ },
+ {
+  "id": "01-quillfen-valuation-report__sign",
+  "doc": "01-quillfen-valuation-report",
+  "set": "D",
+  "key": "ev",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$4,432,500",
+  "now": "-$4,432,500"
+ },
+ {
+  "id": "01-quillfen-valuation-report__thousand",
+  "doc": "01-quillfen-valuation-report",
+  "set": "D",
+  "key": "tx2",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "(128,525)",
+  "now": "(128,525,000)"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials__sign",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "D",
+  "key": "ae25__r3",
+  "role": "restated",
+  "kind": "wrong sign",
+  "was": "2,838",
+  "now": "(2,838)"
+ },
+ {
+  "id": "02-brindlecrust-cim-financials__thousand",
+  "doc": "02-brindlecrust-cim-financials",
+  "set": "D",
+  "key": "eb23",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "1,720",
+  "now": "1,720,000"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings__sign",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "D",
+  "key": "imp",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "9,659,200",
+  "now": "(9,659,200)"
+ },
+ {
+  "id": "04-nettwyn-quality-of-earnings__thousand",
+  "doc": "04-nettwyn-quality-of-earnings",
+  "set": "D",
+  "key": "eb25__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "$1,232,500",
+  "now": "$1,233"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent__sign",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "D",
+  "key": "inst",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$204,638",
+  "now": "-$204,638"
+ },
+ {
+  "id": "05-tolmie-row-letter-of-intent__thousand",
+  "doc": "05-tolmie-row-letter-of-intent",
+  "set": "D",
+  "key": "up",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "$32,000",
+  "now": "$32,000,000"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses__sign",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "D",
+  "key": "cfa",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "1,770",
+  "now": "(1,770)"
+ },
+ {
+  "id": "06-marrowby-sources-and-uses__thousand",
+  "doc": "06-marrowby-sources-and-uses",
+  "set": "D",
+  "key": "uses",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "16,061",
+  "now": "16,061,000"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg__sign",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "D",
+  "key": "nw5",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "3,605",
+  "now": "(3,605)"
+ },
+ {
+  "id": "07-pellwater-working-capital-peg__thousand",
+  "doc": "07-pellwater-working-capital-peg",
+  "set": "D",
+  "key": "nw8",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "3,756",
+  "now": "3,756,000"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison__sign",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "D",
+  "key": "ex3",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$7,263,750",
+  "now": "($7,263,750)"
+ },
+ {
+  "id": "08-fescue-loam-buyer-comparison__thousand",
+  "doc": "08-fescue-loam-buyer-comparison",
+  "set": "D",
+  "key": "fee2",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "($278,000)",
+  "now": "($278,000,000)"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary__sign",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "D",
+  "key": "eqv",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$5,306",
+  "now": "-$5,306"
+ },
+ {
+  "id": "09-tidewhelk-dcf-summary__thousand",
+  "doc": "09-tidewhelk-dcf-summary",
+  "set": "D",
+  "key": "ptv",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "2,901",
+  "now": "2,901,000"
+ },
+ {
+  "id": "10-two-rivet-asset-stock-allocation__thousand",
+  "doc": "10-two-rivet-asset-stock-allocation",
+  "set": "D",
+  "key": "tc__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "6,792,000",
+  "now": "6,792"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary__sign",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "D",
+  "key": "tl__r1",
+  "role": "restated",
+  "kind": "wrong sign",
+  "was": "$6,800,000",
+  "now": "-$6,800,000"
+ },
+ {
+  "id": "11-gaskell-ridge-lender-summary__thousand",
+  "doc": "11-gaskell-ridge-lender-summary",
+  "set": "D",
+  "key": "av",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "2,250",
+  "now": "2,250,000"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule__sign",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "D",
+  "key": "so",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$262,500",
+  "now": "-$262,500"
+ },
+ {
+  "id": "12-ondine-merle-earnout-schedule__thousand",
+  "doc": "12-ondine-merle-earnout-schedule",
+  "set": "D",
+  "key": "cu",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "$300,000",
+  "now": "$300,000,000"
+ },
+ {
+  "id": "13-verchaleur-earnings-review__sign",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "D",
+  "key": "eb25",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "1,570",
+  "now": "(1,570)"
+ },
+ {
+  "id": "13-verchaleur-earnings-review__thousand",
+  "doc": "13-verchaleur-earnings-review",
+  "set": "D",
+  "key": "s25__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "24,614",
+  "now": "24,614,000"
+ },
+ {
+  "id": "14-project-halyard-teaser__sign",
+  "doc": "14-project-halyard-teaser",
+  "set": "D",
+  "key": "rv",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$3,420,000",
+  "now": "-$3,420,000"
+ },
+ {
+  "id": "14-project-halyard-teaser__thousand",
+  "doc": "14-project-halyard-teaser",
+  "set": "D",
+  "key": "rv",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "$3,420,000",
+  "now": "$3,420"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share__sign",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "D",
+  "key": "spv",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "6,425",
+  "now": "(6,425)"
+ },
+ {
+  "id": "15-larkmoor-dcf-per-share__thousand",
+  "doc": "15-larkmoor-dcf-per-share",
+  "set": "D",
+  "key": "ev__r2",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "17,088",
+  "now": "17,088,000"
+ },
+ {
+  "id": "16-basaltic-offer-letter__thousand",
+  "doc": "16-basaltic-offer-letter",
+  "set": "D",
+  "key": "pre__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "$96,000",
+  "now": "$96,000,000"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials__sign",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "D",
+  "key": "ta24",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "5,498",
+  "now": "(5,498)"
+ },
+ {
+  "id": "17-ravenna-flat-cim-financials__thousand",
+  "doc": "17-ravenna-flat-cim-financials",
+  "set": "D",
+  "key": "ta25__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "5,730",
+  "now": "5,730,000"
+ },
+ {
+  "id": "18-gullwater-credit-paper__sign",
+  "doc": "18-gullwater-credit-paper",
+  "set": "D",
+  "key": "in5",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "39,730",
+  "now": "(39,730)"
+ },
+ {
+  "id": "18-gullwater-credit-paper__thousand",
+  "doc": "18-gullwater-credit-paper",
+  "set": "D",
+  "key": "cf25",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "1,166,000",
+  "now": "1,166"
+ },
+ {
+  "id": "19-cedarholt-valuation-report__sign",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "D",
+  "key": "fcf",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "491,250",
+  "now": "(491,250)"
+ },
+ {
+  "id": "19-cedarholt-valuation-report__thousand",
+  "doc": "19-cedarholt-valuation-report",
+  "set": "D",
+  "key": "vm",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "$3,870,150",
+  "now": "$3,870"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained__sign",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "D",
+  "key": "xw4",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$207,000",
+  "now": "($207,000)"
+ },
+ {
+  "id": "20-ferncastle-earnout-explained__thousand",
+  "doc": "20-ferncastle-earnout-explained",
+  "set": "D",
+  "key": "n2",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "$390,000",
+  "now": "$390,000,000"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg__sign",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "D",
+  "key": "nw6",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "3,117",
+  "now": "(3,117)"
+ },
+ {
+  "id": "21-greyfield-seasonal-peg__thousand",
+  "doc": "21-greyfield-seasonal-peg",
+  "set": "D",
+  "key": "tgt__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "3,385",
+  "now": "3,385,000"
+ },
+ {
+  "id": "22-cumberwick-closing-funds__thousand",
+  "doc": "22-cumberwick-closing-funds",
+  "set": "D",
+  "key": "lb__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "$1,520,000",
+  "now": "$1,520"
+ },
+ {
+  "id": "23-tannersworth-bid-review__sign",
+  "doc": "23-tannersworth-bid-review",
+  "set": "D",
+  "key": "pe1",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "1,591",
+  "now": "(1,591)"
+ },
+ {
+  "id": "23-tannersworth-bid-review__thousand",
+  "doc": "23-tannersworth-bid-review",
+  "set": "D",
+  "key": "h3__r1",
+  "role": "restated",
+  "kind": "a thousand times off",
+  "was": "16,100",
+  "now": "16,100,000"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale__sign",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "D",
+  "key": "rec",
+  "role": "derived",
+  "kind": "wrong sign",
+  "was": "$385,000",
+  "now": "-$385,000"
+ },
+ {
+  "id": "24-blackwharf-asset-or-share-sale__thousand",
+  "doc": "24-blackwharf-asset-or-share-sale",
+  "set": "D",
+  "key": "stx",
+  "role": "derived",
+  "kind": "a thousand times off",
+  "was": "$655,375",
+  "now": "$655,375,000"
  }
 ]

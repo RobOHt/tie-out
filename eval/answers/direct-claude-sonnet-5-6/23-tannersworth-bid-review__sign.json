@@ -1,0 +1,1 @@
+{"hash":"3d4821472a5304b3","text":"#35 | The escrow is printed in brackets, which marks it as a negative amount, but its present value (1,750 / 1.10 = 1,591) is positive and is added in the total (15,750 + 1,591 = 17,341). It should read 1,591 without brackets.","cost":0.024476,"seconds":8.347,"output":1208}

@@ -21,6 +21,7 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^6.0.0",
+    "playwright-core": "^1.67.0-alpha-2026-12-17",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2",

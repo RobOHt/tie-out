@@ -20,7 +20,7 @@ export function readRules(text: string, doc: Doc): Rule[] {
 
 export const work = (rules: Rule[], doc: Doc, values?: Map<number, number>): Result[] => {
   const tokens = index(doc)
-  return rules.map((r) => check(r, tokens, { thousands: doc.thousands, values }))
+  return rules.map((r) => check(r, tokens, { scales: doc.scales, values }))
 }
 
 /** Figures a reader would expect to be checked: amounts, rates and multiples, but not dates or page numbers. */
@@ -29,6 +29,9 @@ export const matters = (t: Token) => t.unit === 'money' || t.unit === 'percent' 
 export function covered(rules: Rule[]): Set<number> {
   return new Set(rules.flatMap((r) => [r.id, ...inputs(r)]))
 }
+
+/** Figures that count as checked: those with a rule of their own that could be worked out. */
+export const checked = (results: Result[]): Set<number> => new Set(results.filter((r) => r.verdict !== 'unclear').map((r) => r.rule.id))
 
 export function open(doc: Doc, rules: Rule[]): Token[] {
   const used = covered(rules)

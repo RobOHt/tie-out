@@ -1,1 +1,1 @@
-{"hash":"76db8e09b8c2d2d2","text":"#84 | The order lines add to 5,902 only if misadded: 3,610 + 1,480 + 830 = 5,920, which also matches the $5.92 million in the text and the 93.8% budget coverage.","cost":0.021366,"seconds":5.728,"output":913}
+{"hash":"01a3a63b47ce9586","text":"#80 | The order lines add to 5,902 only if misadded: 3,610 + 1,480 + 830 = 5,920. This also matches the $5.92 million in the text (#70) and the 93.8% coverage figure (#82).","cost":0.020552,"seconds":5.704,"output":840}

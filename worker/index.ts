@@ -20,11 +20,15 @@ const MAX_TEXT = 60_000
 const MAX_PDF = 8 * 1024 * 1024
 
 export class Meter extends DurableObject<Env> {
-  async used(day: string): Promise<number> {
-    return (await this.ctx.storage.get<number>(day)) ?? 0
+  /** Takes the cost before the model is asked, so that many requests at once can't slip past the limit together. */
+  async take(day: string, neurons: number): Promise<boolean> {
+    const used = (await this.ctx.storage.get<number>(day)) ?? 0
+    if (used + neurons > DAILY_NEURONS) return false
+    await this.ctx.storage.put(day, used + neurons)
+    return true
   }
-  async add(day: string, neurons: number): Promise<void> {
-    await this.ctx.storage.put(day, (await this.used(day)) + neurons)
+  async correct(day: string, by: number): Promise<void> {
+    await this.ctx.storage.put(day, Math.max(0, ((await this.ctx.storage.get<number>(day)) ?? 0) + by))
   }
 }
 
@@ -84,28 +88,36 @@ async function read(request: Request, env: Env, ctx: ExecutionContext): Promise<
   const broken = strings(body?.broken ?? [])
   const open = strings(body?.open ?? [])
   if (!broken || !open) return problem('That request does not look right.', 400)
+  // Only text in the form the page makes. This is a reader for reports and no general model for others to use.
+  if (!text.startsWith('--- page 1 ---\n') || !/#1:/.test(text) || (text.match(/#\d+:/g) ?? []).length < 3) return problem('There were no figures to read.', 400)
+  if (!/^#\d+ /.test(open[0] ?? '#1 ') || !/^#\d+ /.test(broken[0] ?? '#1 ')) return problem('That request does not look right.', 400)
+  if (new URL(request.url).origin !== request.headers.get('origin')) return problem('Please use the page.', 403)
 
   const { success } = await env.LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'none' })
   if (!success) return problem('That was a lot of documents in one minute. Give it a moment.', 429)
-  const meter = env.METER.get(env.METER.idFromName('all'))
-  if ((await meter.used(today())) >= DAILY_NEURONS) {
-    return problem('The free model time for today is used up. It comes back at midnight UTC. The example still works.', 503)
-  }
-
   const messages = second
     ? [{ role: 'system', content: REVIEW }, { role: 'user', content: askReview(text, broken, open) }]
     : [{ role: 'system', content: SYSTEM }, { role: 'user', content: ask(text) }]
+  const asked = messages.reduce((n, m) => n + m.content.length, 0)
+  if (asked > MAX_TEXT + 30_000) return problem('That document is too long for the free model here. About 15 pages is the most.', 413)
+  const meter = env.METER.get(env.METER.idFromName('all'))
+  const day = today()
+  const reserved = cost(asked, second ? 3000 : 6000)
+  if (!(await meter.take(day, reserved))) {
+    return problem('The free model time for today is used up. It comes back at midnight UTC. The example still works.', 503)
+  }
   const input = { messages, max_tokens: 10_000, temperature: 0.1, reasoning_effort: 'low', stream: true, stream_options: { include_usage: true } }
   let answer: ReadableStream<Uint8Array>
   try {
     answer = (await env.AI.run(MODEL as keyof AiModels, input as never)) as unknown as ReadableStream<Uint8Array>
   } catch (e) {
     console.error('model', String(e).slice(0, 200))
+    ctx.waitUntil(meter.correct(day, -reserved))
     return problem('The model did not answer. Please try again.', 502)
   }
 
   const [out, count] = answer.pipeThrough(plain()).tee()
-  ctx.waitUntil(bill(count, text.length, meter))
+  ctx.waitUntil(bill(count, asked, reserved, day, meter))
   return new Response(out, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' } })
 }
 
@@ -135,13 +147,17 @@ function plain(): TransformStream<Uint8Array, Uint8Array> {
   })
 }
 
-/** The stream does not always say what it cost, so this counts high: letters in, and the answer plus some thinking out. */
-async function bill(stream: ReadableStream<Uint8Array>, asked: number, meter: DurableObjectStub<Meter>) {
+/** An estimate on the high side: letters in, and the answer with the thinking before it. */
+const cost = (asked: number, answered: number) => 60 + asked * 0.012 + answered * 0.1
+
+/** Puts the real length in place of the guess once the answer is through. */
+async function bill(stream: ReadableStream<Uint8Array>, asked: number, reserved: number, day: string, meter: DurableObjectStub<Meter>) {
   let letters = 0
   const reader = stream.getReader()
   try {
     for (let r = await reader.read(); !r.done; r = await reader.read()) letters += r.value.length
-  } finally {
-    await meter.add(today(), 60 + asked * 0.012 + letters * 0.1)
+    await meter.correct(day, cost(asked, letters) - reserved)
+  } catch {
+    // The visitor left. The full reservation stays on the meter.
   }
 }

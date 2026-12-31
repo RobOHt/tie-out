@@ -1,1 +1,1 @@
-{"hash":"76db8e09b8c2d2d2","text":"#84 | The components sum to 5,920 (3,610 + 1,480 + 830), not 5,902. This matches the $5.92 million in #74 and the 93.8% coverage in D.3.","cost":0.0022309,"seconds":12.914,"output":3229}
+{"hash":"01a3a63b47ce9586","text":"#80 | The total of signed orders should be 5,920, not 5,902. The three segments sum to 3,610 + 1,480 + 830 = 5,920, which also matches the $5.92 million in the text (#70) and the 93.8% coverage figure (#82).","cost":0.0019713,"seconds":10.937,"output":2719}

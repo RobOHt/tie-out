@@ -1,11 +1,8 @@
 // Finds which printed number belongs to which marked figure, by changing one figure at a time and looking at what moves.
-import { createRequire } from 'node:module'
+import { chromium } from 'playwright-core'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { readPdf } from '../src/core/pdf.ts'
-const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_CORE ?? `${homedir()}/Tools/playwright-mcp/node_modules/playwright-core`)
 const browser = await chromium.launch()
 const out: Record<string, Record<string, { id: number; role: string; from: string[] }>> = {}
 const files = readdirSync('eval/docs').filter((f) => f.endsWith('.html')).sort()

@@ -1,0 +1,1 @@
+{"hash":"e04a74de5edd776b","text":"#117 | Stretch enterprise value doesn't equal its parts: 2,618 (#111) + 3,308 (#114) = 5,926, not 5,923, a gap too large for rounding. The weighted value (#121) agrees with 5,923 (with 5,926 it would be about 4,897), so the error may be in #111 or #114; check all three against the full model.","cost":0.027098,"seconds":10.353,"output":1515}

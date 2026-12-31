@@ -3,7 +3,7 @@ import { memo, useEffect, useRef, useState } from 'react'
 import type { Box, Doc, Token } from '../core/pdf.ts'
 import type { Pdf } from './reader.ts'
 
-export type Mark = 'tied' | 'off' | 'doubt' | 'open' | 'given'
+export type Mark = 'tied' | 'off' | 'doubt' | 'given'
 
 interface Props {
   pdf: Pdf
@@ -62,7 +62,7 @@ export const Paper = memo(function Paper({ pdf, doc, page, tokens, marks, picked
           if (m === 'tied') return <Tick key={t.id} b={t.box} />
           if (m === 'off') return <Ring key={t.id} b={t.box} />
           if (m === 'doubt') return <Under key={t.id} b={t.box} kind="doubt" />
-          if (m === 'open') return <Under key={t.id} b={t.box} kind="open" />
+          if (m === 'given') return <Under key={t.id} b={t.box} kind="given" />
           return null
         })}
       </svg>
@@ -90,7 +90,7 @@ export const Paper = memo(function Paper({ pdf, doc, page, tokens, marks, picked
   )
 })
 
-const SAID: Record<Mark, string> = { tied: 'Ties', off: 'Does not tie', doubt: 'Being checked', open: 'No rule', given: 'Taken as given' }
+const SAID: Record<Mark, string> = { tied: 'Ties', off: 'Does not tie', doubt: 'Being checked', given: 'Taken as given, not checked' }
 
 function Sheet({ pdf, page }: { pdf: Pdf; page: number }) {
   const ref = useRef<HTMLCanvasElement>(null)

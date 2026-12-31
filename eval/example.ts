@@ -1,10 +1,9 @@
 // Makes the example on the page: report 01 with three mistakes put in on purpose, printed to PDF and read once.
 //   node eval/example.ts                       writes public/example.pdf and public/example.json
 //   node eval/example.ts <pdf> <out folder>    reads any other PDF and saves the reading under the hash of its text
+import { chromium } from 'playwright-core'
 import { createHash } from 'node:crypto'
-import { createRequire } from 'node:module'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { numbered } from '../src/core/pdf.ts'
 import { REVIEW, SYSTEM, ask, askReview } from '../src/core/prompt.ts'
 import { readRules, secondLook, settle, show, work, index } from '../src/core/tie.ts'
@@ -27,8 +26,6 @@ if (!pdf) {
     if (!html.includes(`>${was}<`)) throw new Error(`${was} is not in the report`)
     html = html.replace(`>${was}<`, `>${now}<`)
   }
-  const require = createRequire(import.meta.url)
-  const { chromium } = require(process.env.PLAYWRIGHT_CORE ?? `${homedir()}/Tools/playwright-mcp/node_modules/playwright-core`)
   const browser = await chromium.launch()
   const page = await browser.newPage()
   await page.setContent(html)

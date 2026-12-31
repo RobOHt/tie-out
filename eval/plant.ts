@@ -1,14 +1,11 @@
 // Prints every test report to PDF, and copies of it with exactly one wrong number. Seeded, so it always makes the same copies.
 //   node eval/plant.ts
-import { createRequire } from 'node:module'
+import { chromium } from 'playwright-core'
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
-const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_CORE ?? `${homedir()}/Tools/playwright-mcp/node_modules/playwright-core`)
 
-export type Kind = 'swapped digits' | 'old version' | 'last digit'
+export type Kind = 'swapped digits' | 'old version' | 'last digit' | 'wrong sign' | 'a thousand times off'
 export interface Slip { key: string; role: string; kind: Kind; was: string; now: string }
-export interface Copy extends Partial<Slip> { id: string; doc: string; set: 'A' | 'B' | 'C'; many?: Slip[] }
+export interface Copy extends Partial<Slip> { id: string; doc: string; set: 'A' | 'B' | 'C' | 'D'; many?: Slip[] }
 
 const marked = (html: string) =>
   [...html.matchAll(/<span data-n="([^"]+)" data-k="([^"]+)" data-from="([^"]*)">([^<]+)<\/span>/g)]
@@ -49,6 +46,14 @@ export function spoil(text: string, kind: Kind, rnd: () => number): string | nul
   }
   if (out.length !== d.length || out === d || out[0] === '-') return null
   return reprint(text, out)
+}
+
+/** A tax (10), an amount held back (16) and a loan payment (22). Brackets around a cost are a habit and no mistake, so these three are left out. */
+const STYLE = ['10', '16', '22']
+
+const inCell = (html: string, span: string) => {
+  const before = html.slice(0, html.indexOf(span))
+  return before.lastIndexOf('<td') > before.lastIndexOf('</td')
 }
 
 const KINDS: Kind[] = ['swapped digits', 'old version', 'last digit']
@@ -107,6 +112,31 @@ if (import.meta.main) {
     const id = `${doc}__six`
     copies.push({ id, doc, set: 'C', many })
     jobs.push({ id, html })
+  })
+  // Two more copies: a sign turned round, and an amount a thousand times too large or too small.
+  files.forEach((file, n) => {
+    const html = readFileSync(`eval/docs/${file}`, 'utf8')
+    const doc = file.replace('.html', '')
+    const rnd = random(9000 + n)
+    const amounts = marked(html).filter((s) => s.role !== 'input' && /^\(?-?\$?[\d,]+\)?$/.test(s.text) && s.text.replace(/\D/g, '').length >= 4)
+    const pick = () => amounts[Math.floor(rnd() * amounts.length)]
+    const add = (tag: string, s: ReturnType<typeof pick>, kind: Kind, now: string) => {
+      const id = `${doc}__${tag}`
+      copies.push({ id, doc, set: 'D', key: s.key, role: s.role, kind, was: s.text, now })
+      jobs.push({ id, html: html.replace(s.whole, s.whole.replace(`>${s.text}<`, `>${now}<`)) })
+    }
+    if (!amounts.length) return
+    const a = pick()
+    // Brackets mean a minus in a table cell. In a sentence they are only brackets.
+    if (!STYLE.includes(file.slice(0, 2))) add('sign', a, 'wrong sign', a.text.startsWith('(') ? a.text.slice(1, -1) : inCell(html, a.whole) ? `(${a.text})` : `-${a.text}`)
+    // In a report with tables in thousands, $3,717,000 in a sentence is a correct way to say 3,717. Only cells count there.
+    const cellsOnly = /thousand|000s/i.test(html)
+    let b = pick()
+    for (let i = 0; i < 200 && cellsOnly && !inCell(html, b.whole); i++) b = pick()
+    if (cellsOnly && !inCell(html, b.whole)) return
+    const n1 = Number(b.text.replace(/\D/g, ''))
+    const scaled = n1 >= 1e6 ? Math.round(n1 / 1000) : n1 * 1000
+    add('thousand', b, 'a thousand times off', b.text.replace(/[\d,]+/, scaled.toLocaleString('en-US')))
   })
   const browser = await chromium.launch()
   const queue = [...jobs]

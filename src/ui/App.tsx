@@ -3,7 +3,7 @@ import type { Result } from '../core/check.ts'
 import type { Token } from '../core/pdf.ts'
 import { printLike, ripple, settled, typed } from '../core/ripple.ts'
 import { inputs, type Expr, type Rule } from '../core/rules.ts'
-import { covered, index, matters, readRules, settle, work } from '../core/tie.ts'
+import { index, matters, readRules, settle, work } from '../core/tie.ts'
 import { About } from './About.tsx'
 import { Paper, type Mark } from './Paper.tsx'
 import { openPdf, readLive, savedReading, Trouble, type Opened, type Reading } from './reader.ts'
@@ -27,6 +27,7 @@ export function App() {
   const [pickedId, setPicked] = useState<number | null>(null)
   const [tries, setTries] = useState<Map<number, number>>(new Map())
   const [fine, setFine] = useState<Set<string>>(new Set())
+  const [hasty, setHasty] = useState(false)
   const [about, setAbout] = useState(false)
   const [over, setOver] = useState(false)
   const chooser = useRef<HTMLInputElement>(null)
@@ -35,7 +36,7 @@ export function App() {
     const stop = new AbortController()
     const { signal } = stop
     setOpened(null); setRules([]); setPicked(null); setTries(new Map()); setFine(new Set())
-    setTrouble(''); setModel(''); setStage('opening')
+    setTrouble(''); setModel(''); setHasty(false); scrollTo(0, 0); setStage('opening')
     const run = async () => {
       const next = await openPdf(await bytesOf(source, signal))
       if (signal.aborted) return
@@ -51,9 +52,10 @@ export function App() {
       } else {
         setStage('first')
         setModel('Inkling 2 Small')
-        const last = await readLive(next.doc, signal, (sofar, at) => { if (!signal.aborted) { setRules(sofar); setStage(at) } })
+        const { rules: last, reviewed } = await readLive(next.doc, signal, (sofar, at) => { if (!signal.aborted) { setRules(sofar); setStage(at) } })
         if (signal.aborted) return
         setRules(last)
+        setHasty(!reviewed)
       }
       setStage('done')
     }
@@ -71,21 +73,14 @@ export function App() {
   const off = useMemo(() => results.filter((r) => r.verdict === 'off' && !fine.has(r.rule.src)), [results, fine])
   const marks = useMemo(() => {
     const m = new Map<number, Mark>()
-    if (!doc) return m
-    const used = covered(rules)
-    for (const t of doc.tokens) if (matters(t) && !used.has(t.id) && stage === 'done' && rules.length) m.set(t.id, 'open')
-    for (const r of results) if (matters(tokens.get(r.rule.id)!) && r.verdict !== 'off') m.set(r.rule.id, 'tied')
+    if (!doc || !rules.length) return m
+    // Everything without a rule of its own gets a dotted line, also when other figures are made from it.
+    if (stage === 'done') for (const t of doc.tokens) if (matters(t)) m.set(t.id, 'given')
+    for (const r of results) if (matters(tokens.get(r.rule.id)!) && (r.verdict === 'ties' || r.verdict === 'rounded')) m.set(r.rule.id, 'tied')
     for (const r of results) if (fine.has(r.rule.src)) m.set(r.rule.id, 'tied')
     for (const r of off) m.set(r.rule.id, stage === 'done' ? 'off' : 'doubt')
     return m
   }, [doc, rules, results, off, tokens, stage, fine])
-
-  // Givens carry no mark of their own but can still be opened, so they are added without ink.
-  const clickable = useMemo(() => {
-    const m = new Map(marks)
-    for (const r of rules) if (matters(tokens.get(r.id)!)) for (const i of inputs(r)) if (!m.has(i)) m.set(i, 'given')
-    return m
-  }, [marks, rules, tokens])
 
   const after = useMemo(() => (doc && tries.size ? ripple(doc, results, tries) : new Map<number, number>()), [doc, results, tries])
   const healed = useMemo(() => (doc && tries.size ? settled(doc, results, after, tries).map((r) => r.rule.id) : []), [doc, results, after, tries])
@@ -148,7 +143,7 @@ export function App() {
   )
 
   const tied = [...marks.values()].filter((m) => m === 'tied').length
-  const bare = [...marks.values()].filter((m) => m === 'open').length
+  const bare = [...marks.values()].filter((m) => m === 'given').length
 
   return (
     <div
@@ -159,7 +154,7 @@ export function App() {
     >
       <header>
         <h1>Tie Out</h1>
-        <p>Works out every number in a report again from the numbers it came from.</p>
+        <p>Works out a report’s numbers again from the numbers they came from.</p>
         <nav>
           <button type="button" className="quiet" onClick={() => setAbout(true)}>How well it works</button>
           {source.kind !== 'example' && <button type="button" className="quiet" onClick={() => { history.replaceState(null, '', location.pathname); setSource({ kind: 'example', name: 'Example' }) }}>Example</button>}
@@ -177,7 +172,7 @@ export function App() {
               doc={doc!}
               page={i + 1}
               tokens={pages.get(i + 1) ?? NONE}
-              marks={clickable}
+              marks={marks}
               picked={picked}
               sources={sources}
               feeds={feeds}
@@ -193,6 +188,8 @@ export function App() {
           <div className="sum" aria-live="polite">
             <Summary stage={stage} trouble={trouble} off={off.length} tied={tied} bare={bare} />
             {source.kind === 'example' && stage === 'done' && !trouble && <p className="note">The report is invented, and three mistakes were put in on purpose. A mistake can show up in more than one place.</p>}
+            {hasty && <p className="note">The second look, where the model reads the breaks again, didn’t run. Some of them may be the rule’s fault, so open each one.</p>}
+            {doc && doc.left > 0 && <p className="note">Only the first {doc.pages.length} pages were read. {plural(doc.left, 'page')} at the end {doc.left === 1 ? 'was' : 'were'} left out.</p>}
             {source.kind === 'file' && stage !== 'done' && <p className="note">The PDF stays in your browser. Its text goes to a language model on Cloudflare, and nothing is kept.</p>}
           </div>
 
@@ -208,7 +205,7 @@ export function App() {
                   <li key={r.rule.src}>
                     <button type="button" className={pickedId === t.id ? 'on' : ''} onClick={() => go(t.id)}>
                       <span className="what">{names(t)}</span>
-                      <span className="says"><s>{t.text}</s> <b>{r.rule.kind === 'within' ? 'outside the range' : printLike(t, r.worked.mid)}</b></span>
+                      <span className="says"><s>{t.text}</s> <b>{r.rule.kind === 'within' ? 'outside the range' : likely(t, r.worked.mid)}</b></span>
                       <span className="page">page {t.page}</span>
                     </button>
                     {detail && pickedId === t.id && off.find((o) => o.rule.id === t.id) === r && detail}
@@ -245,8 +242,8 @@ function Summary({ stage, trouble, off, tied, bare }: { stage: Stage; trouble: s
   if (stage === 'second') return <><h2>Looking again</h2><p>{tied} tie. Checking the ones that don’t against the text.</p></>
   return (
     <>
-      <h2 className={off ? 'bad' : 'good'}>{off ? `${plural(off, 'figure')} ${off === 1 ? 'doesn’t' : 'don’t'} tie` : 'Every figure with a rule ties'}</h2>
-      <p>{tied} do.{bare > 0 && ` ${bare === 1 ? 'One has' : `${bare} have`} no rule and a dotted line. Nobody has checked ${bare === 1 ? 'it' : 'those'}.`}</p>
+      <h2 className={off ? 'bad' : 'good'}>{off ? `${plural(off, 'figure')} ${off === 1 ? 'doesn’t' : 'don’t'} tie` : tied ? 'Every figure with a rule ties' : 'Nothing could be checked'}</h2>
+      <p>{tied} do.{bare > 0 && ` ${bare === 1 ? 'One has' : `${bare} have`} a dotted line and no rule. ${bare === 1 ? 'It was' : 'Those were'} taken as given and not checked.`}</p>
     </>
   )
 }
@@ -270,12 +267,12 @@ function Detail({ t, own, feeds, tokens, names, fine, busy, go, close, attempt, 
         const okay = fine.has(r.rule.src)
         return (
           <div key={r.rule.src} className={`working ${off && !okay ? 'off' : 'ties'}`}>
-            <p className="sum-line"><Formula rule={r.rule} chip={chip} />{r.rule.kind === 'calc' && <> = <b>{exact(t, r.worked.mid)}</b></>}</p>
+            <p className="sum-line"><Formula rule={r.rule} chip={chip} />{r.rule.kind === 'calc' && r.verdict !== 'unclear' && <> = <b>{exact(t, r.worked.mid)}</b></>}</p>
             <p>{verdict(r, t, busy, okay)}</p>
             {r.rule.why && <p className="why">{sentence(r.rule.why)}</p>}
             {off && !busy && (
               <p className="acts">
-                {r.rule.kind !== 'within' && !okay && <button type="button" onClick={() => attempt(t.id, r.worked.mid)}>See what {printLike(t, r.worked.mid)} would change</button>}
+                {r.rule.kind !== 'within' && !okay && <button type="button" onClick={() => attempt(t.id, r.worked.mid)}>See what {likely(t, r.worked.mid)} would change</button>}
                 <button type="button" className="quiet" onClick={() => accept(r.rule.src)}>{okay ? 'Mark as a break again' : 'It’s fine as it is'}</button>
               </p>
             )}
@@ -305,7 +302,7 @@ function Moves({ tokens, tries, after, healed, moved, names, go, reset }: { toke
   return (
     <div className="moves">
       <button type="button" className="close" aria-label="Undo" onClick={reset}>×</button>
-      {[...tries.keys()].map((id) => { const t = tokens.get(id)!; return <p key={id}>If <b>{names(t)}</b> were <b>{moved.get(id)}</b> instead of {t.text}</p> })}
+      {[...tries.keys()].map((id) => { const t = tokens.get(id)!; return <p key={id}>If <b>{names(t)}</b> were <b>{exact(t, tries.get(id)!)}</b> instead of {t.text}</p> })}
       {healed.map((id) => { const t = tokens.get(id)!; return <p key={id}>That also settles <b>{names(t)}</b>, which ties again at {t.text}.</p> })}
       {(rest.length > 0 || !healed.length) && <p>{rest.length ? `${plural(rest.length, 'other figure')} would change.` : 'No other figure would be printed differently.'}</p>}
       <ul>{rest.map((id) => { const t = tokens.get(id)!; return <li key={id}><button type="button" onClick={() => go(id)}><span>{names(t)}</span><span><s>{t.text}</s> <b>{moved.get(id)}</b></span></button></li> })}</ul>
@@ -355,9 +352,14 @@ function exact(t: Token, v: number): string {
   return v < 0 ? `(${n})` : n
 }
 
+/** In the style of the report, unless that style would round it away to nothing. */
+const likely = (t: Token, v: number) => { const s = printLike(t, v); return v && !/[1-9]/.test(s) ? exact(t, v) : s }
+
 function verdict(r: Result, t: Token, busy: boolean, okay: boolean): string {
-  if (r.verdict === 'ties') return 'It ties.'
-  if (r.verdict === 'rounded') return 'It ties, allowing for rounding.'
+  const scale = r.scale ? `, with bare amounts read in ${r.scale === 1000 ? 'thousands' : 'millions'}` : ''
+  if (r.verdict === 'unclear') return 'This can’t be worked out, so the figure has not been checked.'
+  if (r.verdict === 'ties') return `It ties${scale}.`
+  if (r.verdict === 'rounded') return `It ties, allowing for rounding${scale}.`
   if (okay) return 'It doesn’t tie, and you marked it as fine.'
   if (busy) return 'It doesn’t tie yet. The rule is being checked against the text.'
   if (r.rule.kind === 'within') return `The report says it is inside this range. ${t.text} is not.`

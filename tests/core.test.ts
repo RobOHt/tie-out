@@ -2,23 +2,24 @@ import { describe, expect, it } from 'vitest'
 import { check, quantile } from '../src/core/check.ts'
 import { findNumbers } from '../src/core/numbers.ts'
 import type { Doc, Token } from '../src/core/pdf.ts'
-import { readPdf } from '../src/core/pdf.ts'
+import { finish, readPdf } from '../src/core/pdf.ts'
 import { printLike, ripple, settled, typed } from '../src/core/ripple.ts'
 import { parseRule } from '../src/core/rules.ts'
 import { readRules, settle, work } from '../src/core/tie.ts'
 
 /** A document from plain lines, without a PDF. */
 function paper(...lines: string[]): Doc {
-  const doc: Doc = { pages: [{ width: 1, height: 1 }], lines: lines.map((text) => ({ page: 1, text })), tokens: [], thousands: lines.some((l) => /thousand/.test(l)) }
+  const doc: Doc = { pages: [{ width: 1, height: 1 }], lines: lines.map((text) => ({ page: 1, text })), tokens: [], scales: [], left: 0 }
   lines.forEach((text, line) => {
-    for (const n of findNumbers(text)) doc.tokens.push({ ...n, id: doc.tokens.length + 1, page: 1, line, row: text.includes(' | '), box: { x: 0, y: 0, w: 1, h: 1 } })
+    for (const n of findNumbers(text)) doc.tokens.push({ ...n, id: doc.tokens.length + 1, page: 1, line, row: text.includes(' | '), percentRow: false, falls: false, cost: false, box: { x: 0, y: 0, w: 1, h: 1 } })
   })
+  finish(doc)
   return doc
 }
 const values = (s: string) => findNumbers(s).map((n) => [n.text, n.value])
 const one = (doc: Doc, src: string) => {
   const map = new Map<number, Token>(doc.tokens.map((t) => [t.id, t]))
-  return check(parseRule(src, (i) => map.has(i))!, map, { thousands: doc.thousands })
+  return check(parseRule(src, (i) => map.has(i))!, map, { scales: doc.scales })
 }
 
 describe('reading numbers', () => {
@@ -31,6 +32,16 @@ describe('reading numbers', () => {
     ['between $2.1 and $2.7 million', [['$2.1', 2100000], ['$2.7 million', 2700000]]],
     ['FY2025, B2B, Q3', [['2025', 2025]]],
     ['a loss of -$45,000', [['-$45,000', -45000]]],
+    ['Cost of sales | $(1,470,000)', [['$(1,470,000)', -1470000]]],
+    ['Rent | $ (45,000)', [['$ (45,000)', -45000]]],
+    ['Rent | (45,000)(1) | (46,000) (2)', [['(45,000)', -45000], ['(46,000)', -46000]]],
+    ['Margin | (5.2)%', [['(5.2)%', -0.052]]],
+    ['worth $1.2MM, £4.5m, $5k or $1.2 Billion', [['$1.2MM', 1200000], ['£4.5m', 4500000], ['$5k', 5000], ['$1.2 Billion', 1200000000]]],
+    ['up 50 bps to 15 percent', [['50 bps', 0.005], ['15 percent', 0.15]]],
+    ['a beta of .75', [['.75', 0.75]]],
+    ['1.234,56 €', [['1.234,56', 1234.56]]],
+    ['(see note 4) sold 12 (of 40)', [['4', 4], ['12', 12], ['40', 40]]],
+    ['about $5.0x', [['$5.0x', 5]]],
     ['$2,968 thousand', [['$2,968 thousand', 2968000]]],
   ])('%s', (line, want) => expect(values(line).map(([t, v]) => [t, Number((v as number).toPrecision(10))])).toEqual(want))
 })
@@ -54,6 +65,21 @@ describe('places on the page', () => {
     expect(x).toBeGreaterThan(98)
     expect(x + w).toBeLessThan(130)
   })
+})
+
+describe('units in headings', () => {
+  it.each([
+    ['Years ended December 31 ($ in thousands)', [1000]],
+    ['All amounts in thousands unless noted', [1000]],
+    ['CAD thousands | 2024', [1000]],
+    ['($000s) | 2024', [1000]],
+    ["Net sales ($'000) | 5", [1000]],
+    ['Enterprise value ($ millions)', [1e6]],
+    ['Costs | (6,038,600) | (1,000)', []],
+    ['the same to the nearest thousand dollars', []],
+    ['it paid $40,000 and thousands more', []],
+    ['a gain in millions of dollars', [1e6]],
+  ])('%s', (line, want) => expect(paper(line).scales).toEqual(want))
 })
 
 describe('checking', () => {
@@ -83,6 +109,29 @@ describe('checking', () => {
     expect(one(t, '#3 = #1 / #2').verdict).toBe('ties')
     expect(one(t, '#4 = #1 / #2').verdict).toBe('off')
   })
+  it.each([
+    ['a loss printed as a profit', ['Gross profit | 480,000', 'Operating expenses | 610,000', 'EBITDA | 130,000'], '#3 = #1 - #2'],
+    ['a figure restated a thousand times too small', ['Revenue | 2,450,000', 'revenue of $2,450'], '#2 ~ #1'],
+    ['millions for thousands', ['EBITDA | 2,450,000', 'at 5.0x', 'value of $12,250 million'], '#3 = #1 * #2'],
+    ['a billion for a million', ['worth $3.4 million', 'worth $3.4 billion'], '#2 ~ #1'],
+    ['a fall printed as growth', ['Revenue | 1,000,000 | 900,000', 'Growth | 10.0%'], '#3 = #2 / #1 - 1'],
+    ['a dollar too much in round figures', ['$125 a unit', '40,000 units', 'comes to $5,019,000'], '#3 = #1 * #2'],
+    ['a value in brackets that is no cost', ['EBITDA | 985,000', 'Multiple | 4.5x', 'Enterprise value | (4,432,500)'], '#3 = #1 * #2'],
+    ['a minus sign in a sentence', ['EBITDA | 985,000', 'Multiple | 4.5x', 'less debt, the enterprise value is -$4,432,500'], '#3 = #1 * #2'],
+    ['one cell in dollars in a table in thousands', ['$ in thousands', 'a | 700', 'b | 1,020', 'total | 1,720,000'], '#3 = #1 + #2'],
+    ['a total that ends in a zero by accident', ['a | 5,618', 'b | 6,018', 'total | 11,640'], '#3 = #1 + #2'],
+  ])('catches %s', (_, lines, rule) => expect(one(paper(...lines), rule).verdict).toBe('off'))
+  it.each([
+    ['a fall that is called one', ['Revenue | 1,000,000 | 900,000', 'Revenue fell 10.0%'], '#3 = #2 / #1 - 1'],
+    ['debt summed from two deductions', ['Loan | (612,000)', 'Lease | (287,400)', 'Total debt was $899,400'], '#3 = #1 + #2'],
+    ['a cost restated without brackets', ['Rent | $(45,000)', 'rent of $45,000'], '#2 ~ #1'],
+    ['a total one off in rounded figures', ['a | 5,618', 'b | 6,018', 'total | 11,637'], '#3 = #1 + #2'],
+    ['dollars in the text next to a table in thousands', ['(in thousands) | 2025', 'Price | 6,480', 'the price of $6,480,000'], '#3 ~ #2'],
+    ['dollars per car from a table in thousands', ['$ in thousands', 'EBITDA | 1,316', 'Cars washed | 210,000', 'EBITDA per car | $6.27'], '#3 = #1 / #2'],
+    ['a price times units in a table in thousands', ['$ in thousands', '38,400 units at $164', 'Net sales | $6,287'], '#3 = #1 * #2'],
+    ['mixed units in one sum', ['£4.5m plus £250,000', 'comes to £4.75m'], '#3 = #1 + #2'],
+  ])('accepts %s', (_, lines, rule) => expect(one(paper(...lines), rule).verdict).toMatch(/ties|rounded/))
+  it('gives no verdict where there is nothing to divide by', () => expect(one(paper('Sales | 0 | 500', 'Growth | 12%'), '#3 = #2 / #1 - 1').verdict).toBe('unclear'))
   it('knows when a range does not hold a figure', () => {
     const t = paper('$550,000 to $600,000 brackets $605,000')
     expect(one(t, '#3 in #1..#2').verdict).toBe('off')
@@ -125,6 +174,8 @@ describe('what if', () => {
     const now = ripple(d, res, change)
     expect([...now.keys()]).toEqual([1])
     expect(settled(d, res, now, change).map((r) => r.rule.id)).toEqual([3])
+    const wrong = new Map([[1, 500]])
+    expect(settled(d, res, ripple(d, res, wrong), wrong)).toEqual([])
   })
   it('moves nothing when nothing changes', () => expect([...ripple(doc, results, new Map([[2, 0.21]])).keys()]).toEqual([2]))
   it('reads what is typed in the unit of the figure', () => {

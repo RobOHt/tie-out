@@ -1,4 +1,5 @@
 // Turns a PDF's text layer into lines, and every number on them into a numbered token with a place on the page.
+import { saysCost, saysLess } from './check.ts'
 import { findNumbers, type Printed } from './numbers.ts'
 
 export interface Box { x: number; y: number; w: number; h: number }
@@ -9,6 +10,12 @@ export interface Token extends Printed {
   line: number
   /** stands in a table row */
   row: boolean
+  /** its row or a heading above it is in percent */
+  percentRow: boolean
+  /** the words around it speak of a fall or a shortfall */
+  falls: boolean
+  /** its label names a cost or a deduction */
+  cost: boolean
   box: Box
 }
 
@@ -18,8 +25,10 @@ export interface Doc {
   pages: { width: number; height: number }[]
   lines: Line[]
   tokens: Token[]
-  /** some of its tables are in thousands */
-  thousands: boolean
+  /** 1000 or 1000000 where a heading says that amounts are in thousands or millions */
+  scales: number[]
+  /** pages after the last one that was read */
+  left: number
 }
 
 interface Item { str: string; x: number; y: number; w: number; h: number }
@@ -28,7 +37,7 @@ export const MAX_PAGES = 40
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function readPdf(pdf: any): Promise<Doc> {
-  const doc: Doc = { pages: [], lines: [], tokens: [], thousands: false }
+  const doc: Doc = { pages: [], lines: [], tokens: [], scales: [], left: Math.max(0, pdf.numPages - MAX_PAGES) }
   for (let p = 1; p <= Math.min(pdf.numPages, MAX_PAGES); p++) {
     const page = await pdf.getPage(p)
     const view = page.getViewport({ scale: 1 })
@@ -43,7 +52,7 @@ export async function readPdf(pdf: any): Promise<Doc> {
     }
     for (const row of rows(items)) addLine(doc, p, row)
   }
-  doc.thousands = doc.lines.some((l) => /thousand|[$(]\s?000s?\b|\$K\b/i.test(l.text))
+  finish(doc)
   return doc
 }
 
@@ -75,7 +84,7 @@ function addLine(doc: Doc, page: number, row: Item[]) {
   const line = doc.lines.length
   doc.lines.push({ page, text })
   for (const n of findNumbers(text)) {
-    doc.tokens.push({ ...n, id: doc.tokens.length + 1, page, line, row: text.includes(' | '), box: boxOf(from, n.start, n.end) })
+    doc.tokens.push({ ...n, id: doc.tokens.length + 1, page, line, row: text.includes(' | '), percentRow: false, falls: false, cost: false, box: boxOf(from, n.start, n.end) })
   }
 }
 
@@ -98,6 +107,31 @@ function boxOf(from: { item: Item; at: number }[], start: number, end: number): 
     h = Math.max(h, item.h)
   }
   return { x: x0, y: y - h * 0.8, w: x1 - x0, h }
+}
+
+/** What only shows once all lines are there: units given in headings, and words that turn a sign around. */
+export function finish(doc: Doc) {
+  const says = (r: RegExp) => doc.lines.some((l) => r.test(l.text))
+  const word = (w: string) => new RegExp(`(?:\\bin\\s+(?:\\$\\s?|CAD\\s|USD\\s|Canadian\\s|US\\s)?|\\$\\s?|\\bCAD\\s|\\bUSD\\s|[£€]\\s?)${w}\\b|\\b${w}\\s+of\\s+(?:\\w+\\s+)?dollars`, 'i')
+  if (says(word('thousands')) || says(/\(\$?\s?['’]?000s?['’]?\)|\$\s?['’]?000s?\b|\(\$K\)/)) doc.scales.push(1000)
+  if (says(word('millions')) || says(/\((?:\$|C\$|US\$)\s?MM?\)/)) doc.scales.push(1e6)
+  for (const t of doc.tokens) {
+    const line = doc.lines[t.line].text
+    const label = line.split(' | ')[0]
+    t.percentRow = /%|percent/i.test(label.slice(0, 80)) || (t.row && headed(doc, t.line))
+    const above = doc.lines[t.line - 1]
+    const around = t.row ? line : `${above?.page === t.page ? above.text.slice(-60) : ''} ${line.slice(Math.max(0, t.start - 90), t.end + 60)}`
+    t.falls = saysLess(around)
+    t.cost = saysCost(t.row ? label : around)
+  }
+}
+
+function headed(doc: Doc, line: number): boolean {
+  for (let i = line - 1; i >= Math.max(0, line - 14) && doc.lines[i].page === doc.lines[line].page; i--) {
+    const text = doc.lines[i].text
+    if (text.includes(' | ') && !/\d[,.]\d/.test(text)) return /\(%\)|%\s*(\||$)|percent/i.test(text)
+  }
+  return false
 }
 
 /** The document as the model sees it. Every number carries its id, so the model points and never retypes. */

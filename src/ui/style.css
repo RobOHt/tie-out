@@ -48,7 +48,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: 
 .ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .tick { stroke: var(--pencil); stroke-width: 1.05; opacity: 0.8; }
 .ring { stroke: var(--red); stroke-width: 1.5; }
-.under.open { stroke: #7c8983; stroke-width: 0.9; stroke-dasharray: 0.4 2.2; }
+.under.given { stroke: #7c8983; stroke-width: 0.9; stroke-dasharray: 0.4 2.2; }
 .under.doubt { stroke: #a86a00; stroke-width: 1; }
 .thread { stroke: var(--pencil); stroke-width: 0.7; opacity: 0.4; }
 
