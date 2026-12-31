@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { check, quantile } from '../src/core/check.ts'
 import { findNumbers } from '../src/core/numbers.ts'
 import type { Doc, Token } from '../src/core/pdf.ts'
+import { readPdf } from '../src/core/pdf.ts'
 import { printLike, ripple, settled, typed } from '../src/core/ripple.ts'
 import { parseRule } from '../src/core/rules.ts'
 import { readRules, settle, work } from '../src/core/tie.ts'
@@ -32,6 +33,27 @@ describe('reading numbers', () => {
     ['a loss of -$45,000', [['-$45,000', -45000]]],
     ['$2,968 thousand', [['$2,968 thousand', 2968000]]],
   ])('%s', (line, want) => expect(values(line).map(([t, v]) => [t, Number((v as number).toPrecision(10))])).toEqual(want))
+})
+
+describe('places on the page', () => {
+  const item = (str: string, x: number, width: number) => ({ str, width, height: 10, transform: [10, 0, 0, 10, x, 700] })
+  const pdf = (...items: object[]) => ({
+    numPages: 1,
+    getPage: async () => ({ getViewport: () => ({ width: 612, height: 792, convertToViewportPoint: (x: number, y: number) => [x, 792 - y] }), getTextContent: async () => ({ items }) }),
+  })
+  it('covers a figure that stands alone from its first digit to its last', async () => {
+    const doc = await readPdf(pdf(item('EBITDA', 50, 40), item('986,400', 300, 36)))
+    expect(doc.tokens).toHaveLength(1)
+    expect(doc.tokens[0].box.x).toBeCloseTo(300)
+    expect(doc.tokens[0].box.w).toBeCloseTo(36)
+    expect(doc.tokens[0].row).toBe(true)
+  })
+  it('finds a figure inside a sentence', async () => {
+    const doc = await readPdf(pdf(item('Sales rose 8.9% in 2025', 50, 115)))
+    const { x, w } = doc.tokens[0].box
+    expect(x).toBeGreaterThan(98)
+    expect(x + w).toBeLessThan(130)
+  })
 })
 
 describe('checking', () => {
