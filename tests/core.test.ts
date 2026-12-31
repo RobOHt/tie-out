@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { check, quantile } from '../src/core/check.ts'
 import { findNumbers } from '../src/core/numbers.ts'
 import type { Doc, Token } from '../src/core/pdf.ts'
-import { printLike, ripple, typed } from '../src/core/ripple.ts'
+import { printLike, ripple, settled, typed } from '../src/core/ripple.ts'
 import { parseRule } from '../src/core/rules.ts'
 import { readRules, settle, work } from '../src/core/tie.ts'
 
@@ -52,6 +52,10 @@ describe('checking', () => {
     expect(one(t, '#4 = #1 + #2 + #3').verdict).toBe('rounded')
     expect(one(t, '#5 = #1 + #2 + #3').verdict).toBe('off')
   })
+  it('does not let the weights of an average hide a wrong year', () => {
+    const t = paper('weights 1, 2 and 3', 'EBITDA | 786,300 | 986,400 | 1,062,600', 'average | $985,150')
+    expect(one(t, '#7 = (#1 * #4 + #2 * #5 + #3 * #6) / (#1 + #2 + #3)').verdict).toBe('off')
+  })
   it('reads thousands in a table next to dollars in the text', () => {
     const t = paper('$ in thousands', 'value | 5,003', 'revenue of $3.48 million', 'that is 1.4×', 'or 1.6×')
     expect(one(t, '#3 = #1 / #2').verdict).toBe('ties')
@@ -90,6 +94,15 @@ describe('what if', () => {
     const now = ripple(doc, results, new Map([[2, 0.2]]))
     expect(printLike(doc.tokens[2], now.get(3)!)).toBe('$2,140,000')
     expect(printLike(doc.tokens[3], now.get(4)!)).toBe('$2.14M')
+  })
+  it('says which other break a correction settles', () => {
+    const d = paper('a | 100 | 250', 'total | 380', 'share of 380 is 65.8%')
+    const res = work(readRules('#3 = #1 + #2\n#2 = #4 * #5', d), d)
+    expect(res.map((r) => r.verdict)).toEqual(['off', 'ties'])
+    const change = new Map([[1, 130]])
+    const now = ripple(d, res, change)
+    expect([...now.keys()]).toEqual([1])
+    expect(settled(d, res, now, change).map((r) => r.rule.id)).toEqual([3])
   })
   it('moves nothing when nothing changes', () => expect([...ripple(doc, results, new Map([[2, 0.21]])).keys()]).toEqual([2]))
   it('reads what is typed in the unit of the figure', () => {

@@ -79,14 +79,21 @@ function addLine(doc: Doc, page: number, row: Item[]) {
   }
 }
 
+/** Rough letter widths of an ordinary typeface. The text layer only gives the width of a whole run. */
+function width(s: string): number {
+  let w = 0
+  for (const c of s) w += /[ .,;:'’|!iljtfI()[\]]/.test(c) ? 0.29 : /[mwMW%—]/.test(c) ? 0.86 : /[A-Z&×+=]/.test(c) ? 0.68 : /[0-9$€£]/.test(c) ? 0.56 : 0.5
+  return w || 1
+}
+
 function boxOf(from: { item: Item; at: number }[], start: number, end: number): Box {
   let x0 = Infinity, x1 = -Infinity, y = 0, h = 0
   for (const { item, at } of from) {
     const a = Math.max(start, at), b = Math.min(end, at + item.str.length)
     if (a >= b) continue
-    const per = item.w / item.str.length
-    x0 = Math.min(x0, item.x + (a - at) * per)
-    x1 = Math.max(x1, item.x + (b - at) * per)
+    const per = item.w / width(item.str)
+    x0 = Math.min(x0, item.x + width(item.str.slice(0, a - at)) * per)
+    x1 = Math.max(x1, item.x + width(item.str.slice(0, b - at)) * per)
     y = item.y
     h = Math.max(h, item.h)
   }

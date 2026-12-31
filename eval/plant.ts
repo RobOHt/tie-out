@@ -7,7 +7,12 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE ?? `${homedir()}/Tools/playwright-mcp/node_modules/playwright-core`)
 
 export type Kind = 'swapped digits' | 'old version' | 'last digit'
-export interface Copy { id: string; doc: string; set: 'A' | 'B'; key?: string; role?: string; kind?: Kind; was?: string; now?: string }
+export interface Slip { key: string; role: string; kind: Kind; was: string; now: string }
+export interface Copy extends Partial<Slip> { id: string; doc: string; set: 'A' | 'B' | 'C'; many?: Slip[] }
+
+const marked = (html: string) =>
+  [...html.matchAll(/<span data-n="([^"]+)" data-k="([^"]+)" data-from="([^"]*)">([^<]+)<\/span>/g)]
+    .map((m) => ({ whole: m[0], key: m[1], role: m[2], from: m[3].split(',').filter(Boolean), text: m[4] }))
 
 function random(seed: number) {
   return () => {
@@ -79,6 +84,29 @@ if (import.meta.main) {
         break
       }
     }
+  })
+  // One more copy of each report with six mistakes at once, no two on the same figure or its direct sources.
+  files.forEach((file, n) => {
+    let html = readFileSync(`eval/docs/${file}`, 'utf8')
+    const doc = file.replace('.html', '')
+    const spans = marked(html).filter((s) => s.role !== 'input')
+    const rnd = random(5000 + n)
+    const many: Slip[] = []
+    const near = new Set<string>()
+    for (let tries = 0; tries < 400 && many.length < 6; tries++) {
+      const s = spans[Math.floor(rnd() * spans.length)]
+      if (near.has(s.key) || s.from.some((f) => near.has(f))) continue
+      const kind = KINDS[many.length % 3]
+      const now = spoil(s.text, kind, rnd)
+      if (!now) continue
+      for (const k of [s.key, ...s.from]) near.add(k)
+      for (const o of spans) if (o.from.includes(s.key)) near.add(o.key)
+      html = html.replace(s.whole, s.whole.replace(`>${s.text}<`, `>${now}<`))
+      many.push({ key: s.key, role: s.role, kind, was: s.text, now })
+    }
+    const id = `${doc}__six`
+    copies.push({ id, doc, set: 'C', many })
+    jobs.push({ id, html })
   })
   const browser = await chromium.launch()
   const queue = [...jobs]

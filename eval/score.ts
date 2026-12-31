@@ -9,7 +9,7 @@ import { load } from './load.ts'
 import type { Copy } from './plant.ts'
 import { answerFile, readCopies, type Way } from './run.ts'
 
-const KEYS: Record<string, Record<string, { id: number; role: string; from: string[] }>> = JSON.parse(readFileSync('eval/keys.json', 'utf8'))
+export const KEYS: Record<string, Record<string, { id: number; role: string; from: string[] }>> = JSON.parse(readFileSync('eval/keys.json', 'utf8'))
 
 export interface Finding {
   id: number

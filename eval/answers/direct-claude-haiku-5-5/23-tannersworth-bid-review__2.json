@@ -1,0 +1,1 @@
+{"hash":"d75fa0928859eb00","text":"#51 | The base case reduces Brackenmoor's shares by 30% (#31), not 70%. Halving the shares means a 50% reduction, so the comparison should read \"instead of 30%.\"","cost":0.0019274,"seconds":10.965,"output":2608}

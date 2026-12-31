@@ -101,7 +101,9 @@ const written = /[.%KMBkmb×x]|illion|ousand/
  * Without it every whole figure may itself be rounded to its last place, as in a table in thousands.
  */
 export const printedSpan = (t: Token, value = t.value, strict = true): Span => {
-  const half = written.test(t.text) || (!strict && t.unit !== 'year') ? t.half : 0
+  // A bare 3 is a weight or a count and never rounded.
+  const amount = t.unit === 'money' || Math.abs(t.value) >= 100
+  const half = written.test(t.text) || (!strict && amount && t.unit !== 'year') ? t.half : 0
   return { lo: value - half, mid: value, hi: value + half }
 }
 

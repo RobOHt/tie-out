@@ -9,6 +9,8 @@ interface Env {
   READ: KVNamespace
   METER: DurableObjectNamespace<Meter>
   LIMITER: RateLimit
+  /** JSON, name to address: reports published on the web that the page may open by link. Fetched when asked for, never kept. */
+  SHELF?: string
 }
 
 const MODEL = '@cf/thinkingmachines/inkling-2-small'
@@ -16,11 +18,6 @@ const MODEL = '@cf/thinkingmachines/inkling-2-small'
 const DAILY_NEURONS = 7000
 const MAX_TEXT = 60_000
 const MAX_PDF = 8 * 1024 * 1024
-
-/** Reports published on the web that the page may open by link. Fetched when asked for, never kept. */
-const SHELF: Record<string, string> = {
-  'succession-sample': 'https://valuation.withsuccession.com/documents/sample-valuation-report.pdf',
-}
 
 export class Meter extends DurableObject<Env> {
   async used(day: string): Promise<number> {
@@ -40,7 +37,7 @@ export default {
     const url = new URL(request.url)
     if (url.pathname === '/api/read' && request.method === 'GET') return saved(url, env)
     if (url.pathname === '/api/read' && request.method === 'POST') return read(request, env, ctx)
-    if (url.pathname.startsWith('/api/shelf/')) return shelf(url.pathname.slice('/api/shelf/'.length))
+    if (url.pathname.startsWith('/api/shelf/')) return shelf(url.pathname.slice('/api/shelf/'.length), env)
     if (url.pathname.startsWith('/api/')) return problem('Nothing here.', 404)
     const page = await env.ASSETS.fetch(request)
     if (page.status !== 200 || !url.pathname.startsWith('/assets/')) return page
@@ -58,8 +55,9 @@ async function saved(url: URL, env: Env): Promise<Response> {
   return found ? new Response(found, { headers: { 'Content-Type': 'application/json' } }) : problem('Not read before.', 404)
 }
 
-async function shelf(name: string): Promise<Response> {
-  const from = Object.hasOwn(SHELF, name) ? SHELF[name] : undefined
+async function shelf(name: string, env: Env): Promise<Response> {
+  const known = JSON.parse(env.SHELF ?? '{}') as Record<string, string>
+  const from = Object.hasOwn(known, name) ? known[name] : undefined
   if (!from) return problem('No such report.', 404)
   const got = await fetch(from, { signal: AbortSignal.timeout(15_000) }).catch(() => null)
   const type = got?.headers.get('Content-Type') ?? ''
@@ -144,6 +142,6 @@ async function bill(stream: ReadableStream<Uint8Array>, asked: number, meter: Du
   try {
     for (let r = await reader.read(); !r.done; r = await reader.read()) letters += r.value.length
   } finally {
-    await meter.add(today(), 60 + asked * 0.012 + letters * 0.09)
+    await meter.add(today(), 60 + asked * 0.012 + letters * 0.1)
   }
 }

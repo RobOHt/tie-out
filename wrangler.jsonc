@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tie-out",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/assets/*"] },
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "READ", "id": "b929566e38214b94864644b437692cfa" }],
+  "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "13701", "simple": { "limit": 8, "period": 60 } }],
+  "observability": { "enabled": true }
+}

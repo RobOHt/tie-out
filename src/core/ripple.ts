@@ -1,14 +1,17 @@
 // What else has to change when one figure does.
-import { evaluate, printedSpan, type Result } from './check.ts'
+import { check, evaluate, printedSpan, type Result } from './check.ts'
 import type { Doc, Token } from './pdf.ts'
 import { inputs } from './rules.ts'
 import { index } from './tie.ts'
 
-/** Follows a change through every rule that held before it. Returns only the figures that move. */
+/**
+ * Follows a change through the rules and returns the figures that would be printed differently.
+ * A figure that was off before may come out as printed now. Those are settled by the change, see `settled`.
+ */
 export function ripple(doc: Doc, results: Result[], changed: Map<number, number>): Map<number, number> {
   const tokens = index(doc)
   const now = new Map(changed)
-  const holds = results.filter((r) => r.rule.kind !== 'within' && (r.verdict === 'ties' || r.verdict === 'rounded'))
+  const holds = results.filter((r) => r.rule.kind !== 'within' && r.verdict !== 'unclear')
   const done = new Set(changed.keys())
   for (let moved = true; moved; ) {
     moved = false
@@ -32,6 +35,15 @@ export function ripple(doc: Doc, results: Result[], changed: Map<number, number>
     }
   }
   return now
+}
+
+/** Breaks that go away with the change. */
+export function settled(doc: Doc, results: Result[], now: Map<number, number>, changed: Map<number, number>): Result[] {
+  const tokens = index(doc)
+  return results.filter((r) => {
+    if (r.verdict !== 'off' || changed.has(r.rule.id) || !inputs(r.rule).some((i) => now.has(i))) return false
+    return check(r.rule, tokens, { thousands: doc.thousands, values: now }).verdict !== 'off'
+  })
 }
 
 /** Prints a value the way the document printed the old one. */
